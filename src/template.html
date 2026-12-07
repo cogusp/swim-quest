@@ -286,6 +286,44 @@ footer{color:var(--muted);font-size:13px;padding:10px 0 30px}
 .nudge .btns{flex-wrap:nowrap}
 @media(max-width:480px){.nudge{flex-wrap:wrap}.nudge .btns{width:100%}.nudge .btns .btn{flex:1}}
 .policy li{margin:6px 0}
+/* 모바일 홈: 바로가기 카드 2열 */
+@media(max-width:719px){
+ .bento{grid-template-columns:1fr 1fr;gap:10px}
+ .bento>.span2,.bento>.span4,.bento>.row2{grid-column:1/-1}
+ .bento>.tile{padding:14px;gap:4px}
+ .bento>.tile .ti{width:36px;height:36px;font-size:19px;border-radius:12px}
+ .bento>.tile b{font-size:15px}
+ .bento>.tile span{font-size:12.5px;line-height:1.45}
+ .bento>.tile .kpi{font-size:22px}
+ .hero .dday{font-size:44px}
+ .hero .ring{width:96px;height:96px}.hero .ring>span{width:74px;height:74px;font-size:21px}
+}
+.newdot{display:inline-block;font-size:10.5px;font-weight:800;color:#fff;background:var(--bad);border-radius:99px;padding:1px 6px;margin-left:4px;vertical-align:1px}
+/* 공지사항 */
+.notice{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:18px 20px;margin-bottom:12px}
+.notice.latest{border-color:color-mix(in srgb,var(--brand) 45%,var(--line));box-shadow:var(--shadow)}
+.notice .nh{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.notice .nh b{font-size:17px;flex:1 1 220px}
+.notice ul{margin:10px 0 0;padding-left:18px;color:var(--ink2)}
+.notice li{margin:4px 0}
+/* 의견 게시판 */
+.board-head{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.cmt{display:grid;grid-template-columns:40px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.cmt:last-child{border-bottom:0}
+.cmt img{width:40px;height:40px;border-radius:50%;background:var(--surface2)}
+.cmt .who{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:13.5px}
+.cmt .who b{font-size:14.5px}
+.cmt .body{margin:6px 0 8px;white-space:pre-wrap;word-break:break-word;line-height:1.6}
+.cmt .acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.like{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--surface);border-radius:99px;padding:4px 12px;font-weight:700;font-size:13.5px;color:var(--ink2);text-decoration:none}
+.like:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-soft)}
+.top3{display:grid;gap:10px}
+@media(min-width:900px){.top3{grid-template-columns:repeat(3,1fr)}}
+.topc{position:relative;border-radius:var(--r);padding:16px;background:linear-gradient(135deg,var(--brand-soft),var(--surface));border:1px solid color-mix(in srgb,var(--brand) 30%,var(--line))}
+.topc .rank{position:absolute;top:-10px;left:14px;font-size:12px;font-weight:900;background:var(--accent);color:#1d1400;border-radius:99px;padding:2px 10px}
+.topc .body{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap;word-break:break-word;margin:10px 0}
+.skel{height:64px;border-radius:14px;background:linear-gradient(90deg,var(--surface2),var(--surface),var(--surface2));background-size:200% 100%;animation:skel 1.2s linear infinite;margin:10px 0}
+@keyframes skel{from{background-position:200% 0}to{background-position:-200% 0}}
 </style>
 </head>
 <body>
@@ -308,6 +346,8 @@ footer{color:var(--muted);font-size:13px;padding:10px 0 30px}
   <section class="view" id="v-schedule"></section>
   <section class="view" id="v-notes"></section>
   <section class="view" id="v-sources"></section>
+  <section class="view" id="v-notice"></section>
+  <section class="view" id="v-board"></section>
 </main>
 
 <nav class="bottomnav" id="bottomnav" aria-label="하단 메뉴"></nav>
@@ -406,9 +446,9 @@ RENDER.home=()=>{
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b>최근 기록</b>${best?`<span class="tag brand">모의고사 최고 ${best}점</span>`:""}</div>
       ${hist.length?`<div class="tblwrap"><table><thead><tr><th>날짜</th><th>구분</th><th>내용</th><th>점수</th><th>판정</th></tr></thead><tbody>${hist.slice(0,6).map(h=>`<tr><td>${new Date(h.t).toLocaleDateString("ko-KR",{month:"numeric",day:"numeric"})}</td><td>${esc(h.kind)}</td><td>${esc(h.title)}</td><td><b>${Number(h.score)||0}</b></td><td>${h.pass==null?"-":h.pass?'<span class="tag ok">합격</span>':'<span class="tag bad">불합격</span>'}</td></tr>`).join("")}</tbody></table></div>`:`<div class="empty"><div class="e">🌊</div>아직 기록이 없습니다. 학습부터 시작해 보세요!</div>`}
     </div>
-    <div class="card span4"><b>더 보기</b><div class="chips" style="margin-top:10px"><button class="chip" data-go="quest">🗺️ 퀘스트 맵</button><button class="chip" data-go="schedule">📅 2027 일정</button><button class="chip" data-go="notes">📌 오답노트</button><button class="chip" data-go="sources">📚 출처</button></div></div>
+    <div class="card span4"><b>더 보기</b><div class="chips" style="margin-top:10px"><button class="chip" data-go="quest">🗺️ 퀘스트 맵</button><button class="chip" data-go="schedule">📅 2027 일정</button><button class="chip" data-go="notes">📌 오답노트</button><button class="chip" data-go="sources">📚 출처</button><button class="chip" data-go="notice">📢 공지사항${store.get("seenVersion","")!==BUILD.version?'<span class="newdot">NEW</span>':""}</button><button class="chip" data-go="board">💬 의견 게시판</button></div></div>
   </div>
-  <footer><p style="margin:0 0 8px">이 사이트는 개인이 만든 <b>비공식 학습 자료</b>로, 국민체육진흥공단·대한체육회와 관계가 없습니다. 내용이 정확하지 않거나 바뀌었을 수 있으니 시험 일정·기준은 반드시 <a href="https://sqms.kspo.or.kr" target="_blank" rel="noopener">공식 공고</a>로 확인하세요. 필기 문항은 기출 원문이 아니라 출제 개념을 바탕으로 새로 작성한 연습 문제입니다.</p><span class="updated">🔄 최종 업데이트 ${fmtDate(BUILD.updated)}</span> 기록은 이 브라우저에만 저장되며 서버로 전송되지 않습니다. <button class="btn sm ghost" id="resetAll" style="margin-left:6px">내 기록 초기화</button></footer>`;
+  <footer><p style="margin:0 0 8px">이 사이트는 개인이 만든 <b>비공식 학습 자료</b>로, 국민체육진흥공단·대한체육회와 관계가 없습니다. 내용이 정확하지 않거나 바뀌었을 수 있으니 시험 일정·기준은 반드시 <a href="https://sqms.kspo.or.kr" target="_blank" rel="noopener">공식 공고</a>로 확인하세요. 필기 문항은 기출 원문이 아니라 출제 개념을 바탕으로 새로 작성한 연습 문제입니다.</p><button class="updated" data-go="notice" style="border:0;cursor:pointer">🔄 v${esc(BUILD.version)} · 최종 업데이트 ${fmtDate(BUILD.updated)}</button> 기록은 이 브라우저에만 저장되며 서버로 전송되지 않습니다. <button class="btn sm ghost" id="resetAll" style="margin-left:6px">내 기록 초기화</button></footer>`;
   $("#ddayIn").onchange=e=>{store.set("dday",e.target.value);RENDER.home()};
   $("#ddayLbl").onchange=e=>{store.set("ddayLabel",e.target.value);RENDER.home()};
   $("#resetAll").onclick=async()=>{if(await modal({title:"내 기록을 모두 지울까요?",body:"오답노트, 점수 기록, 정답률, 학습 완료 표시, 퀘스트 진행도, 훈련 일지가 모두 삭제되며 되돌릴 수 없습니다. 필요하면 실기 화면에서 먼저 백업을 저장하세요.",ok:"모두 지우기",danger:true})){store.set("swimlog",[]);["notes","hist","stats","studied","questDone","checklist"].forEach(k=>store.set(k,k==="hist"?[]:{}));notes={};hist=[];stats={};studied={};RENDER.home();toast("기록을 초기화했습니다")}};
@@ -781,7 +821,7 @@ RENDER.notes=()=>{
 /* ---------- 출처 ---------- */
 RENDER.sources=()=>{
   const L=(t,u)=>`<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`;
-  $("#v-sources").innerHTML=`<h2>📚 출처·이용 안내</h2><p><span class="updated">🔄 최종 업데이트 ${fmtDate(BUILD.updated)}${BUILD.commit?" · "+esc(BUILD.commit):""}</span></p><p class="lead"><b>비공식 학습 사이트</b>이며 국민체육진흥공단·대한체육회와 관계가 없습니다. 후기는 개인 경험이고 연도마다 기준이 바뀔 수 있습니다. 응시 전 해당 연도 시행계획 공고와 대한체육회 실기·구술 평가 기준을 꼭 확인하세요.</p>
+  $("#v-sources").innerHTML=`<h2>📚 출처·이용 안내</h2><p><span class="updated">🔄 v${esc(BUILD.version)} · 최종 업데이트 ${fmtDate(BUILD.updated)}${BUILD.commit?" · "+esc(BUILD.commit):""}</span></p><p class="lead"><b>비공식 학습 사이트</b>이며 국민체육진흥공단·대한체육회와 관계가 없습니다. 후기는 개인 경험이고 연도마다 기준이 바뀔 수 있습니다. 응시 전 해당 연도 시행계획 공고와 대한체육회 실기·구술 평가 기준을 꼭 확인하세요.</p>
   <div class="grid g2">
   <div class="card"><h3 style="margin-top:0">시험 제도·일정</h3><ul class="small">${L("국민체육진흥공단 – 2급 생활스포츠지도사 연간일정","https://sqms.kspo.or.kr/info/schedPlan.kspo?QF_GRADE_CD=LSC2")}${L("자격 안내(응시자격·합격기준·연수)","https://sqms.kspo.or.kr/info/licenseInfoLsc2.kspo")}${L("응시수수료 안내","https://sqms.kspo.or.kr/info/commisionInfo.kspo")}${L("공지사항(연수 정원 증원·추가접수)","https://sqms.kspo.or.kr/info/noticeList.kspo")}</ul></div>
   <div class="card"><h3 style="margin-top:0">필기 문항·학습 자료</h3><ul class="small"><li>2019년 2급 생활스포츠지도사 필기시험 A형 (2019.05.11 시행, 국민체육진흥공단 체육지도자자격검정원)</li></ul><p class="small muted">기출 원문을 옮기지 않고 출제 개념을 바탕으로 문장과 사례를 새로 썼습니다. 기출에 없는 문항과 핵심 요약은 생활스포츠지도사 필기 과목의 일반 이론을 바탕으로 정리했습니다.</p></div>
@@ -860,6 +900,58 @@ function maybeNudge(){const st=backupState();if(nudgedThisVisit||(st!=="due"))re
   el.classList.add("on");$("#nDo").onclick=()=>{hideNudge();openData()};$("#nLater").onclick=()=>{store.set("nudgeSnooze",Date.now()+3*DAY);hideNudge();toast("3일 뒤에 다시 알려 드릴게요")}}
 function hideNudge(){$("#nudge").classList.remove("on")}
 window.__updDot();
+
+/* ---------- 공지사항 ---------- */
+RENDER.notice=()=>{
+  const seen=store.get("seenVersion","");
+  $("#v-notice").innerHTML='<h2>📢 공지사항</h2><p class="lead">사이트 업데이트와 버전 안내입니다. 현재 버전 <b>v'+esc(BUILD.version)+'</b> · 최종 업데이트 '+fmtDate(BUILD.updated)+'</p>'+
+   NOTICES.map((n,i)=>'<article class="notice'+(i===0?" latest":"")+'"><div class="nh"><span class="tag brand">v'+esc(n.version)+'</span><b>'+esc(n.title)+'</b>'+(i===0&&seen!==n.version?'<span class="newdot">NEW</span>':'')+'<span class="small muted">'+fmtDate(n.date)+'</span></div><ul>'+n.items.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul></article>').join("")+
+   '<div class="btns"><button class="btn soft" data-go="board">💬 의견 남기러 가기</button></div>';
+  store.set("seenVersion",BUILD.version);
+};
+
+/* ---------- 의견 게시판 (GitHub 이슈 댓글) ---------- */
+const BOARD_URL=BUILD.repo+"/issues/"+BUILD.boardIssue;
+const BOARD_API=BUILD.repo.replace("https://github.com/","https://api.github.com/repos/")+"/issues/"+BUILD.boardIssue+"/comments?per_page=100";
+let boardCache=null;
+function relTime(iso){const s=(Date.now()-new Date(iso))/1e3;if(s<60)return"방금";if(s<3600)return Math.floor(s/60)+"분 전";if(s<86400)return Math.floor(s/3600)+"시간 전";if(s<86400*30)return Math.floor(s/86400)+"일 전";return new Date(iso).toLocaleDateString("ko-KR")}
+async function loadBoard(force){
+  if(!force&&boardCache&&Date.now()-boardCache.t<180e3)return boardCache.list;
+  try{const c=JSON.parse(sessionStorage.getItem("swq.board")||"null");if(!force&&c&&Date.now()-c.t<180e3){boardCache=c;return c.list}}catch(e){}
+  let url=BOARD_API,all=[];
+  for(let p=0;p<5&&url;p++){
+    const r=await fetch(url,{headers:{Accept:"application/vnd.github+json"}});
+    if(r.status===403||r.status===429){const e=new Error("rate");e.code="rate";throw e}
+    if(!r.ok)throw new Error("http "+r.status);
+    all=all.concat(await r.json());
+    const m=(r.headers.get("link")||"").match(/<([^>]+)>;\s*rel="next"/);url=m?m[1]:null;
+  }
+  const list=all.filter(c=>c&&!c.minimized&&c.user&&typeof c.body==="string").map(c=>({id:c.id,login:String(c.user.login),avatar:String(c.user.avatar_url||""),owner:c.author_association==="OWNER",body:c.body.slice(0,3000),at:c.created_at,likes:(c.reactions&&+c.reactions["+1"])||0,url:String(c.html_url||BOARD_URL)}));
+  boardCache={t:Date.now(),list};try{sessionStorage.setItem("swq.board",JSON.stringify(boardCache))}catch(e){}
+  return list;
+}
+function cmtHTML(c){
+  const av=/^https:\/\/avatars\.githubusercontent\.com\//.test(c.avatar)?c.avatar+"&s=80":"";
+  const url=/^https:\/\/github\.com\//.test(c.url)?c.url:BOARD_URL;
+  return '<div class="cmt">'+(av?'<img src="'+esc(av)+'" alt="" loading="lazy">':'<span></span>')+'<div><div class="who"><b>'+esc(c.login)+'</b>'+(c.owner?'<span class="tag brand">운영자</span>':'')+'<span class="muted">· '+relTime(c.at)+'</span></div><div class="body">'+esc(c.body)+'</div><div class="acts"><a class="like" href="'+esc(url)+'" target="_blank" rel="noopener" title="GitHub에서 👍 누르기">👍 '+c.likes+'</a><a class="report" href="'+esc(url)+'" target="_blank" rel="noopener">GitHub에서 보기 ↗</a></div></div></div>';
+}
+RENDER.board=async(o)=>{
+  const v=$("#v-board");
+  v.innerHTML='<div class="board-head"><div><h2>💬 의견 게시판</h2><p class="lead" style="margin:0">건의·응원·질문을 남겨 주세요. 최신 의견이 맨 위에 보입니다.</p></div><div class="btns"><button class="btn ghost sm" id="bRefresh">↻ 새로고침</button><a class="btn sm" href="'+BOARD_URL+'#new_comment_field" target="_blank" rel="noopener">✍️ 의견 쓰기</a></div></div>'+
+   '<p class="small muted" style="margin:10px 0 18px">읽기는 누구나 할 수 있고, <b>의견 쓰기와 👍 누르기는 GitHub 계정으로</b> GitHub 페이지에서 합니다. 공개 게시판이니 개인정보는 적지 마세요. 부적절한 글은 숨김 처리됩니다.</p>'+
+   '<div id="bTop"></div><div class="card" id="bList"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>';
+  $("#bRefresh").onclick=()=>{RENDER.board({force:true})};
+  try{
+    const list=await loadBoard(o&&o.force);if(cur!=="board")return;
+    const top=list.filter(c=>c.likes>0).slice().sort((a,b)=>b.likes-a.likes||new Date(b.at)-new Date(a.at)).slice(0,3);
+    $("#bTop").innerHTML=top.length?'<h3 style="margin-top:0">🏆 좋아요 TOP '+top.length+'</h3><div class="top3" style="margin:16px 0 22px">'+top.map((c,i)=>'<div class="topc"><span class="rank">'+(i+1)+'위</span>'+cmtHTML(c).replace('class="cmt"','class="cmt" style="border:0;padding:4px 0 0"')+'</div>').join("")+'</div>':"";
+    const sorted=list.slice().sort((a,b)=>new Date(b.at)-new Date(a.at));
+    $("#bList").innerHTML='<div class="small muted" style="margin-bottom:4px">전체 의견 '+sorted.length+'개 · 최신순</div>'+(sorted.length?sorted.map(cmtHTML).join(""):'<div class="empty"><div class="e">🌊</div>아직 의견이 없습니다. 첫 의견을 남겨 주세요!</div>');
+  }catch(e){
+    if(cur!=="board")return;
+    $("#bList").innerHTML='<div class="empty"><div class="e">⚠️</div>'+(e.code==="rate"?"잠시 후 다시 시도해 주세요. (GitHub 조회 횟수 제한: 1시간에 60번)":"의견을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.")+'<br><a class="btn soft sm" style="margin-top:12px" href="'+BOARD_URL+'" target="_blank" rel="noopener">GitHub에서 바로 보기 ↗</a></div>';
+  }
+};
 
 /* ---------- 시작 ---------- */
 window.addEventListener("beforeunload",e=>{if(EX&&!EX.done){e.preventDefault();e.returnValue=""}});

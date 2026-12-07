@@ -82,6 +82,21 @@ function check() {
     common(id, x, [x.q, ...(x.points || []), x.model]);
   });
 
+  // 공지사항: 최신 버전이 맨 앞, 버전 번호 형식, 날짜 형식
+  const N = read("src/data/notices.json");
+  if (!Array.isArray(N) || !N.length) err("공지", "notices.json 에 공지가 하나 이상 있어야 합니다");
+  else {
+    const vnum = v => v.split(".").map(Number).reduce((a, x) => a * 1000 + x, 0);
+    N.forEach((n, i) => {
+      const id = `공지 v${n.version}`;
+      if (!/^\d+\.\d+\.\d+$/.test(n.version || "")) err(id, "version 은 1.2.3 형식이어야 합니다");
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(n.date || "")) err(id, "date 는 YYYY-MM-DD 형식이어야 합니다");
+      if (!n.title || !Array.isArray(n.items) || !n.items.length) err(id, "title 과 items(1개 이상)가 필요합니다");
+      [n.title, ...(n.items || [])].forEach(t => { if (/<[a-z!\/][^>]*>/i.test(String(t))) err(id, "HTML 태그는 쓸 수 없습니다"); });
+      if (i && vnum(N[i - 1].version) <= vnum(n.version)) err(id, "최신 버전이 맨 앞에 오도록 내림차순으로 적어 주세요");
+    });
+  }
+
   return { errors, warns };
 }
 
