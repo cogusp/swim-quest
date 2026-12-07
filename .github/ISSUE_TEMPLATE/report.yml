@@ -1,0 +1,34 @@
+name: 🚩 문항 오류 신고
+description: 문제·정답·해설이 틀렸거나 이상한 곳을 알려 주세요
+title: "[문항 신고] "
+labels: ["문항 오류"]
+body:
+  - type: input
+    id: qid
+    attributes:
+      label: 문항 번호
+      description: 사이트의 신고 버튼으로 오면 자동으로 채워집니다
+      placeholder: 예) 스포츠심리학#3
+  - type: textarea
+    id: question
+    attributes:
+      label: 문제 내용
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 어떤 문제인가요?
+      options:
+        - 정답이 틀렸어요
+        - 해설이 틀렸거나 부족해요
+        - 문제나 보기가 이상해요
+        - 규정·제도가 바뀌었어요
+        - 기타
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: 자세한 내용과 근거
+      description: 공식 자료 주소가 있으면 함께 적어 주세요
+    validations:
+      required: true

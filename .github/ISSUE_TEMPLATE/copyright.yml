@@ -1,0 +1,35 @@
+name: 🛡️ 저작권 침해 신고
+description: 권리를 가진 자료가 허락 없이 쓰였다면 알려 주세요. 확인 즉시 내립니다.
+title: "[저작권 신고] "
+labels: ["저작권"]
+body:
+  - type: input
+    id: qid
+    attributes:
+      label: 해당 문항 번호 또는 화면
+      placeholder: 예) 한국체육사#5, 학습 > 실기
+    validations:
+      required: true
+  - type: input
+    id: original
+    attributes:
+      label: 원저작물 (제목·출처)
+    validations:
+      required: true
+  - type: dropdown
+    id: role
+    attributes:
+      label: 신고자
+      options:
+        - 권리자 본인
+        - 권리자의 대리인
+        - 이용자 (발견해서 알림)
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: 침해라고 보는 이유
+      description: 개인 연락처는 공개 게시판에 적지 마세요. 필요하면 저장소 소유자가 따로 연락드립니다.
+    validations:
+      required: true

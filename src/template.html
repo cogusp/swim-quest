@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b74d1">
+<meta name="description" content="2급 생활스포츠지도사(수영) 필기·구술·실기 학습과 모의고사, 훈련 일지 (비공식 학습 사이트)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="수영퀘스트">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<title>수영 지도사 퀘스트</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#f4f8fb; --surface:#ffffff; --surface2:#eef4f8; --ink:#0d1b26; --ink2:#3d5161; --muted:#6b7f8e; --line:#e0e9ef;
+  --brand:#0b74d1; --brand2:#12b5c9; --brand-soft:#e3f1fc; --accent:#ffb020;
+  --ok:#14945a; --ok-soft:#e3f6ec; --bad:#d93b3b; --bad-soft:#fdeaea; --warn:#c06a00; --warn-soft:#fff3e0;
+  --r:20px; --r-sm:12px; --shadow:0 1px 2px rgba(13,27,38,.04),0 8px 24px rgba(13,27,38,.06);
+  --font:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0a1219; --surface:#111c26; --surface2:#172633; --ink:#e7eff5; --ink2:#b5c6d3; --muted:#8499a8; --line:#21323f;
+  --brand:#4aa8ff; --brand2:#3fd3e3; --brand-soft:#14304a; --accent:#ffc04d;
+  --ok:#3ccf86; --ok-soft:#123326; --bad:#ff6b6b; --bad-soft:#3a1919; --warn:#ffad4a; --warn-soft:#33240f;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+}}
+:root[data-theme="dark"]{
+  --bg:#0a1219; --surface:#111c26; --surface2:#172633; --ink:#e7eff5; --ink2:#b5c6d3; --muted:#8499a8; --line:#21323f;
+  --brand:#4aa8ff; --brand2:#3fd3e3; --brand-soft:#14304a; --accent:#ffc04d;
+  --ok:#3ccf86; --ok-soft:#123326; --bad:#ff6b6b; --bad-soft:#3a1919; --warn:#ffad4a; --warn-soft:#33240f;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15.5px;line-height:1.65;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+@media(min-width:900px){body{padding-bottom:0}}
+button{font:inherit;color:inherit}
+a{color:var(--brand)}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--brand) 55%,transparent);outline-offset:2px;border-radius:8px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.muted{color:var(--muted)} .small{font-size:13.5px} .hidden{display:none!important}
+h1,h2,h3{letter-spacing:-.025em;line-height:1.3}
+h2{font-size:24px;margin:4px 0 4px} h3{font-size:17px;margin:20px 0 8px}
+.lead{color:var(--ink2);margin:0 0 18px}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:14px;height:60px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:17px;white-space:nowrap;cursor:pointer;background:none;border:0;padding:0}
+.logo .mark{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;font-size:17px}
+.topnav{display:none;gap:2px;flex:1;overflow-x:auto}
+@media(min-width:900px){.topnav{display:flex}}
+.topnav button{border:0;background:none;padding:8px 12px;border-radius:10px;color:var(--ink2);font-weight:600;cursor:pointer;white-space:nowrap}
+.topnav button:hover{background:var(--surface2)}
+.topnav button.on{background:var(--brand-soft);color:var(--brand)}
+.iconbtn{border:1px solid var(--line);background:var(--surface);width:38px;height:38px;border-radius:12px;cursor:pointer;display:grid;place-items:center;flex:0 0 auto}
+.spacer{flex:1}
+@media(min-width:900px){.spacer{display:none}}
+.examflag{display:none;align-items:center;gap:6px;background:var(--warn-soft);color:var(--warn);border:0;border-radius:99px;padding:5px 12px;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}
+.examflag.on{display:inline-flex}
+
+/* bottom nav (mobile) */
+.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--surface) 90%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+@media(min-width:900px){.bottomnav{display:none}}
+.bottomnav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11.5px;font-weight:600;color:var(--muted);padding:6px 0;border-radius:12px;cursor:pointer}
+.bottomnav button .i{font-size:20px;line-height:1.2}
+.bottomnav button.on{color:var(--brand);background:var(--brand-soft)}
+
+main{padding:22px 0 48px}
+.view{display:none;animation:fade .25s ease}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* cards */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow)}
+.card.flat{box-shadow:none}
+.bento{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:720px){.bento{grid-template-columns:repeat(4,1fr)}.span2{grid-column:span 2}.span4{grid-column:span 4}.row2{grid-row:span 2}}
+.grid{display:grid;gap:12px}
+@media(min-width:640px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}}
+.hero{background:linear-gradient(135deg,var(--brand) 0%,var(--brand2) 100%);color:#fff;border:0;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;bottom:-80px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.12)}
+.hero::before{content:"";position:absolute;right:60px;top:-90px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.08)}
+.hero .k{opacity:.85;font-size:13.5px;font-weight:600}
+.hero .dday{font-size:52px;font-weight:900;letter-spacing:-.04em;line-height:1.05;margin:6px 0}
+.hero .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;position:relative;z-index:1}
+.hero input[type=date]{border:0;border-radius:10px;padding:6px 10px;font:inherit;background:rgba(255,255,255,.22);color:#fff;color-scheme:dark}
+.tile{display:flex;flex-direction:column;gap:6px;text-align:left;cursor:pointer;transition:transform .15s,border-color .15s}
+.tile:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--brand) 40%,var(--line))}
+.tile .ti{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:var(--brand-soft)}
+.tile b{font-size:16px}
+.tile span{color:var(--muted);font-size:13.5px}
+.kpi{font-size:30px;font-weight:800;letter-spacing:-.03em}
+
+/* buttons, chips, segmented */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:14px;padding:11px 18px;font-weight:700;cursor:pointer;background:var(--brand);color:#fff;transition:filter .15s,transform .1s;text-decoration:none;min-height:44px}
+.btn:hover{filter:brightness(1.07)} .btn:active{transform:scale(.98)}
+.btn.soft{background:var(--brand-soft);color:var(--brand)}
+.btn.ghost{background:var(--surface2);color:var(--ink)}
+.btn.warn{background:var(--accent);color:#1d1400}
+.btn.danger{background:var(--bad-soft);color:var(--bad)}
+.btn.sm{padding:7px 12px;min-height:36px;border-radius:11px;font-size:14px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.seg{display:inline-flex;background:var(--surface2);border-radius:14px;padding:4px;gap:4px;flex-wrap:wrap;margin-bottom:16px}
+.seg button{border:0;background:none;padding:8px 16px;border-radius:11px;font-weight:700;color:var(--ink2);cursor:pointer}
+.seg button.on{background:var(--surface);color:var(--brand);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--surface);border-radius:99px;padding:7px 14px;cursor:pointer;font-weight:600;font-size:14px;color:var(--ink2);transition:.15s}
+.chip:hover{border-color:var(--brand)}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--surface2);color:var(--ink2)}
+.tag.brand{background:var(--brand-soft);color:var(--brand)} .tag.ok{background:var(--ok-soft);color:var(--ok)} .tag.bad{background:var(--bad-soft);color:var(--bad)} .tag.warn{background:var(--warn-soft);color:var(--warn)}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field>label{font-weight:700;font-size:14px}
+.pill{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--warn-soft);color:var(--warn);font-weight:700}
+
+/* progress */
+.bar{height:8px;background:var(--surface2);border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--brand2));border-radius:99px;transition:width .4s}
+.ring{--p:0;width:120px;height:120px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c,var(--brand)) calc(var(--p)*1%),var(--surface2) 0);flex:0 0 auto}
+.ring>span{width:94px;height:94px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-weight:900;font-size:26px;font-variant-numeric:tabular-nums}
+.ring.sm{width:64px;height:64px}.ring.sm>span{width:48px;height:48px;font-size:15px}
+.hero .ring>span{background:transparent;color:#fff}
+.subjbar{display:grid;grid-template-columns:92px 1fr 44px;gap:10px;align-items:center;font-size:14px;margin:8px 0}
+.subjbar b{font-variant-numeric:tabular-nums;text-align:right}
+
+/* study */
+.subjcard{cursor:pointer;display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%}
+.subjcard .ic{font-size:28px}
+.subjcard .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.sumsec{border-left:3px solid var(--brand);padding:2px 0 2px 14px;margin:16px 0}
+.sumsec h4{margin:0 0 6px;font-size:16px}
+.sumsec ul{margin:0;padding-left:18px}
+.sumsec li{margin:4px 0}
+.flash{perspective:1200px;margin:10px 0}
+.flash .inner{position:relative;min-height:230px;transition:transform .45s;transform-style:preserve-3d;cursor:pointer}
+.flash.flip .inner{transform:rotateY(180deg)}
+.flash .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:var(--r);padding:22px;display:flex;flex-direction:column;justify-content:center;gap:10px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow)}
+.flash .back{transform:rotateY(180deg);background:linear-gradient(135deg,var(--brand-soft),var(--surface))}
+.flash .q{font-weight:700;font-size:17px}
+.flash .hint{color:var(--muted);font-size:13px}
+.acc{border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface);margin:8px 0;overflow:hidden}
+.acc>button{width:100%;text-align:left;border:0;background:none;padding:14px 16px;font-weight:700;cursor:pointer;display:flex;gap:10px;align-items:center}
+.acc>button::after{content:"＋";margin-left:auto;color:var(--muted);font-weight:400}
+.acc.open>button::after{content:"－"}
+.acc>div{display:none;padding:0 16px 16px;color:var(--ink2)}
+.acc.open>div{display:block}
+
+/* exam */
+.exam-bar{position:sticky;top:60px;z-index:20;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;box-shadow:var(--shadow);margin-bottom:14px}
+.exam-bar .ttl{font-weight:800}
+.clock{font-variant-numeric:tabular-nums;font-size:22px;font-weight:900;display:flex;align-items:center;gap:6px}
+.clock.low{color:var(--bad)}
+.exam-bar .bar{flex:1 1 140px}
+.exam-grid{display:grid;gap:14px}
+@media(min-width:900px){.exam-grid{grid-template-columns:1fr 280px}}
+.qcard{min-height:340px}
+.qmeta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.qtext{font-size:19px;font-weight:700;line-height:1.55;margin:4px 0 18px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--line);background:var(--surface);border-radius:14px;padding:13px 14px;cursor:pointer;transition:.12s;font-size:15.5px}
+.opt:hover:not(:disabled){border-color:var(--brand);background:var(--brand-soft)}
+.opt .key{flex:0 0 28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--surface2);font-weight:800;font-size:13.5px}
+.opt.sel{border-color:var(--brand);background:var(--brand-soft)}
+.opt.sel .key{background:var(--brand);color:#fff}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)} .opt.right .key{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)} .opt.wrong .key{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+.explain{margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--surface2);border-left:4px solid var(--brand)}
+.explain.ok{border-color:var(--ok)} .explain.bad{border-color:var(--bad)}
+.qnav{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:8px;margin-top:18px}
+.qnav .btn{padding:11px 8px}
+.navgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px}
+.navgrid button{height:38px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);font-weight:700;font-size:13px;cursor:pointer;position:relative;font-variant-numeric:tabular-nums}
+.navgrid button.ans{background:var(--brand-soft);border-color:transparent;color:var(--brand)}
+.navgrid button.cur{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand)}
+.navgrid button.flag::after{content:"";position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.navgrid button.r{background:var(--ok-soft);color:var(--ok);border-color:transparent}
+.navgrid button.w{background:var(--bad-soft);color:var(--bad);border-color:transparent}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.kbd{display:inline-block;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 6px;font-size:12px;background:var(--surface)}
+.subjhead{font-size:13px;font-weight:800;color:var(--muted);margin:12px 0 6px}
+.subjhead:first-child{margin-top:0}
+@media(max-width:899px){.side{order:2}}
+
+/* results */
+.result-top{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.verdict{font-size:28px;font-weight:900}
+.pass{color:var(--ok)} .fail{color:var(--bad)}
+.review{margin-top:10px}
+.ritem{border:1px solid var(--line);border-radius:14px;padding:14px;margin:8px 0;background:var(--surface)}
+.ritem .rq{font-weight:700}
+.ritem .ra{margin-top:6px;font-size:14.5px}
+
+/* oral */
+.oralq{font-size:21px;font-weight:800;line-height:1.5;margin:10px 0 14px}
+.oral-timer{display:flex;align-items:center;gap:16px;margin:10px 0}
+textarea{width:100%;min-height:100px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:12px 14px;font:inherit;resize:vertical}
+textarea:focus{border-color:var(--brand);outline:none}
+.checks label{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;margin:8px 0;cursor:pointer}
+.checks label:has(input:checked){border-color:var(--ok);background:var(--ok-soft)}
+.checks input{width:18px;height:18px;margin-top:3px;accent-color:var(--ok)}
+
+/* quest / timeline */
+.steps{position:relative;padding-left:30px}
+.steps::before{content:"";position:absolute;left:13px;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--line)}
+.step{position:relative;margin-bottom:12px}
+.step .dot{position:absolute;left:-30px;top:16px;width:29px;height:29px;border-radius:50%;background:var(--surface);border:3px solid var(--line);display:grid;place-items:center;font-size:14px}
+.step.done .dot{background:var(--ok);border-color:var(--ok);color:#fff}
+.step .head{display:flex;gap:12px;align-items:center;cursor:pointer;width:100%;border:0;background:none;text-align:left;padding:0}
+.step .head .ic{font-size:30px}
+.step .body{display:none;margin-top:14px}
+.step.open .body{display:block}
+.trap{border-radius:14px;background:var(--warn-soft);padding:12px 14px;margin:8px 0}
+.trap b{display:block;color:var(--warn)}
+.src{display:inline-block;font-size:11.5px;font-weight:600;background:var(--surface);color:var(--muted);border-radius:6px;padding:1px 7px;margin:4px 4px 0 0;border:1px solid var(--line)}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.stat{background:var(--surface2);border-radius:12px;padding:8px 12px;font-size:12.5px;color:var(--muted)}
+.stat b{display:block;font-size:15px;color:var(--ink)}
+.tl{display:grid;gap:10px}
+.tl .it{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:start;padding:12px 14px;border-radius:14px;background:var(--surface2)}
+@media(max-width:520px){.tl .it{grid-template-columns:1fr}}
+.tl .when{font-weight:800;color:var(--brand)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:13px}
+.tblwrap{overflow-x:auto}
+
+/* swim tool */
+.pace-in{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:640px){.pace-in{grid-template-columns:repeat(4,1fr)}}
+.numin{display:flex;flex-direction:column;gap:4px;background:var(--surface2);border-radius:14px;padding:10px 12px}
+.numin span{font-size:13px;font-weight:700;color:var(--ink2)}
+.numin input,.selin{border:0;background:transparent;font:inherit;font-size:22px;font-weight:800;color:var(--ink);width:100%;font-variant-numeric:tabular-nums}
+.numin input:focus{outline:none}
+.splitbar{display:flex;height:40px;border-radius:12px;overflow:hidden;margin:14px 0 6px;position:relative}
+.splitbar div{display:grid;place-items:center;color:#fff;font-size:12.5px;font-weight:700;min-width:0;white-space:nowrap;overflow:hidden}
+.limitline{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--bad);border-radius:2px}
+
+/* modal & toast */
+.backdrop{position:fixed;inset:0;background:rgba(5,15,25,.45);z-index:60;display:none;align-items:flex-end;justify-content:center;padding:16px}
+@media(min-width:640px){.backdrop{align-items:center}}
+.backdrop.on{display:flex;animation:fade .2s}
+.modal{background:var(--surface);border-radius:24px;padding:22px;max-width:440px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.modal h3{margin:0 0 8px;font-size:19px}
+.modal .btns{justify-content:flex-end;margin-top:18px}
+.sheet{max-width:560px}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:70;max-width:90vw;text-align:center}
+@media(min-width:900px){.toast{bottom:28px}}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.empty{text-align:center;padding:36px 16px;color:var(--muted)}
+.empty .e{font-size:40px}
+footer{color:var(--muted);font-size:13px;padding:10px 0 30px}
+.meta-line{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:10px;font-size:12.5px}
+.meta-line .src{margin:0}
+.report{color:var(--muted);text-decoration:none;font-weight:600;border-radius:8px;padding:2px 6px}
+.report:hover{color:var(--bad);background:var(--bad-soft)}
+.updated{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--muted);background:var(--surface2);border-radius:99px;padding:3px 10px}
+.iconbtn{position:relative}
+.iconbtn .dot{position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;border:2px solid var(--surface);display:none}
+.iconbtn .dot.ok{display:block;background:var(--ok)} .iconbtn .dot.changed{display:block;background:var(--accent)}
+.iconbtn .dot.due{display:block;background:var(--bad);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--bad) 50%,transparent)}50%{box-shadow:0 0 0 6px transparent}}
+.sheet-head{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.sheet-head .big{font-size:34px}
+.status-card{border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:center;margin:4px 0 14px}
+.status-card.ok{background:var(--ok-soft);color:var(--ok)} .status-card.changed{background:var(--warn-soft);color:var(--warn)} .status-card.due{background:var(--bad-soft);color:var(--bad)} .status-card.none{background:var(--surface2);color:var(--ink2)}
+.status-card b{display:block;font-size:15.5px}
+.status-card span{font-size:13px;opacity:.9}
+.count-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.count-grid div{background:var(--surface2);border-radius:12px;padding:8px;text-align:center;font-size:12px;color:var(--muted)}
+.count-grid b{display:block;font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums}
+.stack{display:grid;gap:8px}
+.stack .btn{width:100%}
+.nudge{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translate(-50%,140%);width:min(520px,calc(100vw - 24px));z-index:55;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 50px rgba(0,0,0,.22);padding:14px 14px 14px 16px;display:flex;gap:12px;align-items:center;transition:transform .35s cubic-bezier(.2,.9,.3,1.2);opacity:0}
+.nudge.on{transform:translate(-50%,0);opacity:1}
+@media(min-width:900px){.nudge{bottom:24px}}
+.nudge .ni{font-size:26px;flex:0 0 auto}
+.nudge .nt{flex:1;font-size:14px;line-height:1.45}
+.nudge .nt b{display:block;font-size:14.5px}
+.nudge .btns{flex-wrap:nowrap}
+@media(max-width:480px){.nudge{flex-wrap:wrap}.nudge .btns{width:100%}.nudge .btns .btn{flex:1}}
+.policy li{margin:6px 0}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+  <button class="logo" data-go="home" aria-label="홈으로"><span class="mark">🏊</span><span>수영 지도사 퀘스트</span></button>
+  <nav class="topnav" id="topnav" aria-label="주 메뉴"></nav>
+  <div class="spacer"></div>
+  <button class="examflag" id="examFlag">⏱ 시험 진행 중</button>
+  <button class="iconbtn" id="dataBtn" aria-label="내 데이터와 백업" title="내 데이터·백업">💾<i class="dot" id="dataDot"></i></button>
+  <button class="iconbtn" id="themeBtn" aria-label="밝은/어두운 테마 전환">🌓</button>
+</div></header>
+
+<main class="wrap">
+  <section class="view" id="v-home"></section>
+  <section class="view" id="v-study"></section>
+  <section class="view" id="v-written"></section>
+  <section class="view" id="v-oral"></section>
+  <section class="view" id="v-swim"></section>
+  <section class="view" id="v-quest"></section>
+  <section class="view" id="v-schedule"></section>
+  <section class="view" id="v-notes"></section>
+  <section class="view" id="v-sources"></section>
+</main>
+
+<nav class="bottomnav" id="bottomnav" aria-label="하단 메뉴"></nav>
+<div class="backdrop" id="backdrop"><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
+<div class="nudge" id="nudge" role="region" aria-label="백업 알림"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/*DATA*/
+</script>
+<script>
+(function(){
+"use strict";
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fmt=s=>{s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
+const pct=(a,b)=>b?Math.round(a/b*1000)/10:0;
+const store={get(k,d){try{const v=localStorage.getItem("swq."+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("swq."+k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- 공통 UI ---------- */
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove("on"),2200)}
+function modal({title,body,ok="확인",cancel="취소",danger=false}){return new Promise(res=>{
+  const bd=$("#backdrop"),m=$("#modal");m.classList.remove("sheet");
+  m.innerHTML=`<h3>${title}</h3><div class="muted">${body}</div><div class="btns">${cancel?`<button class="btn ghost" data-r="0">${cancel}</button>`:""}<button class="btn ${danger?"danger":""}" data-r="1">${ok}</button></div>`;
+  bd.classList.add("on");const close=v=>{bd.classList.remove("on");document.removeEventListener("keydown",kd);res(v)};
+  const kd=e=>{if(e.key==="Escape")close(false)};document.addEventListener("keydown",kd);
+  m.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>close(b.dataset.r==="1"));
+  bd.onclick=e=>{if(e.target===bd)close(false)};m.querySelector("[data-r='1']").focus();
+})}
+const th=store.get("theme",null);if(th)document.documentElement.dataset.theme=th;
+$("#themeBtn").onclick=()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.dataset.theme=dark?"light":"dark";store.set("theme",r.dataset.theme)};
+const ring=(p,label,c)=>`<div class="ring" style="--p:${Math.max(0,Math.min(100,p))};${c?`--c:${c}`:""}"><span>${label}</span></div>`;
+
+/* ---------- 데이터 준비 ---------- */
+const SUBJ=Object.keys(WRITTEN);
+const ITEMS=[];SUBJ.forEach(s=>WRITTEN[s].forEach((x,i)=>ITEMS.push({id:s+"#"+i,s,q:x[0],opts:x[1],exp:x[2]})));
+const BYID=Object.fromEntries(ITEMS.map(x=>[x.id,x]));
+const OCATS=["규정","이론","지도방법","안전"];
+ORAL.forEach((o,i)=>o.id="o"+i);
+let notes=store.get("notes",{}), hist=store.get("hist",[]), stats=store.get("stats",{}), studied=store.get("studied",{});
+const saveAll=()=>{store.set("notes",notes);store.set("hist",hist);store.set("stats",stats);store.set("studied",studied);touch()};
+function touch(){store.set("lastChange",Date.now());if(window.__updDot)window.__updDot()}
+function addHist(h){hist.unshift(Object.assign({t:Date.now()},h));hist=hist.slice(0,30);saveAll()}
+
+/* ---------- 라우팅 ---------- */
+const NAV=[["home","🏠","홈"],["study","📖","학습"],["written","📝","필기"],["oral","🎤","구술"],["swim","🏊","실기"],["quest","🗺️","퀘스트"],["schedule","📅","2027 일정"],["notes","📌","오답노트"],["sources","📚","출처"]];
+const BOTTOM=["home","study","written","oral","swim"];
+$("#topnav").innerHTML=NAV.map(([k,i,t])=>`<button data-go="${k}">${t}</button>`).join("");
+$("#bottomnav").innerHTML=NAV.filter(n=>BOTTOM.includes(n[0])).map(([k,i,t])=>`<button data-go="${k}"><span class="i">${i}</span>${t}</button>`).join("");
+let cur="home";
+const RENDER={};
+function show(v,opts){
+  if(!RENDER[v])v="home";cur=v;
+  $$(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
+  $$("[data-go]").forEach(b=>b.classList.toggle("on",b.dataset.go===v&&!b.classList.contains("logo")));
+  RENDER[v](opts);if(location.hash!=="#"+v)history.replaceState(null,"","#"+v);scrollTo({top:0});
+}
+async function go(v,opts){
+  if(EX&&!EX.done&&v!=="written"){toast("시험은 계속 진행 중입니다. 상단의 '시험 진행 중'을 눌러 돌아오세요.")}
+  if(OR&&!OR.done&&v!=="oral"){if(!await modal({title:"구술 연습을 그만둘까요?",body:"진행 중인 답변은 저장되지 않습니다.",ok:"그만두기"}))return;stopOral()}
+  show(v,opts);
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){e.preventDefault();go(b.dataset.go,b.dataset.opt?JSON.parse(b.dataset.opt):undefined)}});
+$("#examFlag").onclick=()=>show("written");
+
+/* ---------- 홈 ---------- */
+RENDER.home=()=>{
+  const dday=store.get("dday","2027-04-17"), dlabel=store.get("ddayLabel","2027 필기시험 (예상)");
+  const diff=Math.ceil((new Date(dday+"T00:00:00")-new Date(new Date().toDateString()))/864e5);
+  const qDone=store.get("questDone",{});const qn=["s1","s2","s3","s4","s5"].filter(k=>qDone[k]).length;
+  const nn=Object.keys(notes).length;
+  const best=hist.filter(h=>h.kind==="필기"&&h.mode==="mock").reduce((m,h)=>Math.max(m,h.score),0);
+  $("#v-home").innerHTML=`
+  <div class="bento">
+    <div class="card hero span2 row2">
+      <div class="row"><span class="k">🎯 D-DAY · ${esc(dlabel)}</span></div>
+      <div class="dday">${isNaN(diff)?"-":diff>0?"D-"+diff:diff===0?"D-DAY":"D+"+(-diff)}</div>
+      <div class="row"><input type="date" id="ddayIn" value="${dday}" aria-label="목표 날짜"><select id="ddayLbl" class="btn sm soft" style="background:rgba(255,255,255,.22);color:#fff" aria-label="목표 종류">
+        ${["2027 필기시험 (예상)","2027 필기 원서접수 (예상)","2027 실기·구술 (예상)","직접 정한 목표일"].map(x=>`<option ${x===dlabel?"selected":""} style="color:#000">${x}</option>`).join("")}</select></div>
+      <p class="small" style="opacity:.85;position:relative;z-index:1;margin:12px 0 0">2027년 공식 일정은 아직 공고 전입니다. 공고가 나오면 날짜를 바꿔 주세요.</p>
+      <div class="row" style="margin-top:16px">${ring(qn/5*100,qn+"/5")}<div><b style="font-size:17px">퀘스트 진행도</b><div style="opacity:.85" class="small">필기 · 실기 · 구술 · 연수 · 자격증</div><button class="btn sm" style="background:rgba(255,255,255,.22);margin-top:8px" data-go="quest">퀘스트 맵 보기 →</button></div></div>
+    </div>
+    <button class="card tile" data-go="study"><span class="ti">📖</span><b>학습하기</b><span>과목별 핵심 요약과 개념 카드</span></button>
+    <button class="card tile" data-go="written" data-opt='{"tab":"mock"}'><span class="ti">📝</span><b>실전 모의고사</b><span>5과목 100문항 · 100분</span></button>
+    <button class="card tile" data-go="written" data-opt='{"tab":"practice"}'><span class="ti">🎯</span><b>과목별 연습</b><span>한 과목씩, 바로 채점</span></button>
+    <button class="card tile" data-go="oral"><span class="ti">🎤</span><b>구술 모의면접</b><span>${ORAL.length}개 질문 중 무작위</span></button>
+    <div class="card span2">
+      <div style="display:flex;justify-content:space-between;align-items:center"><b>과목별 누적 정답률</b><span class="small muted">풀었던 모든 문항 기준</span></div>
+      ${SUBJ.map(s=>{const st=stats[s]||{c:0,n:0};const p=pct(st.c,st.n);return `<div class="subjbar"><span>${s.replace("스포츠","")}</span><div class="bar"><i style="width:${p}%;${st.n&&p<40?"background:var(--bad)":""}"></i></div><b>${st.n?p+"%":"-"}</b></div>`}).join("")}
+    </div>
+    <button class="card tile" data-open-data id="homeBackup"><span class="ti">💾</span><b>내 데이터 · 백업</b><span id="homeBackupTxt">${backupText()}</span></button>
+    <button class="card tile" data-go="notes"><span class="ti">📌</span><b>오답노트</b><span class="kpi" style="color:var(--ink)">${nn}<small class="muted" style="font-size:14px"> 문항</small></span></button>
+    <button class="card tile" data-go="swim"><span class="ti">⏱️</span><b>실기 준비 · 훈련 일지</b><span>페이스 계산기와 매일 연습 기록</span></button>
+    <div class="card span4">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b>최근 기록</b>${best?`<span class="tag brand">모의고사 최고 ${best}점</span>`:""}</div>
+      ${hist.length?`<div class="tblwrap"><table><thead><tr><th>날짜</th><th>구분</th><th>내용</th><th>점수</th><th>판정</th></tr></thead><tbody>${hist.slice(0,6).map(h=>`<tr><td>${new Date(h.t).toLocaleDateString("ko-KR",{month:"numeric",day:"numeric"})}</td><td>${esc(h.kind)}</td><td>${esc(h.title)}</td><td><b>${Number(h.score)||0}</b></td><td>${h.pass==null?"-":h.pass?'<span class="tag ok">합격</span>':'<span class="tag bad">불합격</span>'}</td></tr>`).join("")}</tbody></table></div>`:`<div class="empty"><div class="e">🌊</div>아직 기록이 없습니다. 학습부터 시작해 보세요!</div>`}
+    </div>
+    <div class="card span4"><b>더 보기</b><div class="chips" style="margin-top:10px"><button class="chip" data-go="quest">🗺️ 퀘스트 맵</button><button class="chip" data-go="schedule">📅 2027 일정</button><button class="chip" data-go="notes">📌 오답노트</button><button class="chip" data-go="sources">📚 출처</button></div></div>
+  </div>
+  <footer><p style="margin:0 0 8px">이 사이트는 개인이 만든 <b>비공식 학습 자료</b>로, 국민체육진흥공단·대한체육회와 관계가 없습니다. 내용이 정확하지 않거나 바뀌었을 수 있으니 시험 일정·기준은 반드시 <a href="https://sqms.kspo.or.kr" target="_blank" rel="noopener">공식 공고</a>로 확인하세요. 필기 문항은 기출 원문이 아니라 출제 개념을 바탕으로 새로 작성한 연습 문제입니다.</p><span class="updated">🔄 최종 업데이트 ${fmtDate(BUILD.updated)}</span> 기록은 이 브라우저에만 저장되며 서버로 전송되지 않습니다. <button class="btn sm ghost" id="resetAll" style="margin-left:6px">내 기록 초기화</button></footer>`;
+  $("#ddayIn").onchange=e=>{store.set("dday",e.target.value);RENDER.home()};
+  $("#ddayLbl").onchange=e=>{store.set("ddayLabel",e.target.value);RENDER.home()};
+  $("#resetAll").onclick=async()=>{if(await modal({title:"내 기록을 모두 지울까요?",body:"오답노트, 점수 기록, 정답률, 학습 완료 표시, 퀘스트 진행도, 훈련 일지가 모두 삭제되며 되돌릴 수 없습니다. 필요하면 실기 화면에서 먼저 백업을 저장하세요.",ok:"모두 지우기",danger:true})){store.set("swimlog",[]);["notes","hist","stats","studied","questDone","checklist"].forEach(k=>store.set(k,k==="hist"?[]:{}));notes={};hist=[];stats={};studied={};RENDER.home();toast("기록을 초기화했습니다")}};
+};
+
+/* ---------- 학습 ---------- */
+let studyTab="written", studySubj=null, studyOcat="규정", fc={list:[],i:0};
+RENDER.study=(o)=>{
+  if(o&&o.subj){studyTab="written";studySubj=o.subj}
+  const v=$("#v-study");
+  const head=`<h2>📖 학습하기</h2><p class="lead">문제를 풀기 전에 핵심 내용을 먼저 정리하세요. 다 읽었다면 '학습 완료'를 표시하고 바로 연습 문제로 넘어갈 수 있습니다.</p>
+  <div class="seg" role="tablist">${[["written","📝 필기 7과목"],["oral","🎤 구술"],["swim","🏊 실기"]].map(([k,t])=>`<button data-st="${k}" class="${studyTab===k?"on":""}">${t}</button>`).join("")}</div>`;
+  if(studyTab==="written"&&!studySubj){
+    v.innerHTML=head+`<div class="grid g2">${SUBJ.map(s=>{const st=stats[s]||{c:0,n:0};return `<button class="card subjcard" data-subj="${s}"><span class="ic">${STUDY[s].icon}</span><span><b style="font-size:17px">${s}</b><br><span class="muted small">${esc(STUDY[s].intro)}</span><span class="meta"><span class="tag">요약 ${STUDY[s].sec.length}개 주제</span><span class="tag">개념 카드 ${WRITTEN[s].length}장</span>${studied[s]?'<span class="tag ok">✔ 학습 완료</span>':""}${st.n?`<span class="tag brand">정답률 ${pct(st.c,st.n)}%</span>`:""}</span></span></button>`}).join("")}</div>`;
+  } else if(studyTab==="written"){
+    const S=STUDY[studySubj];fc={list:shuffle(WRITTEN[studySubj].map((x,i)=>studySubj+"#"+i)),i:0};
+    v.innerHTML=head+`<button class="btn sm ghost" data-back>← 과목 목록</button>
+    <div class="card" style="margin-top:12px"><div style="display:flex;gap:12px;align-items:center"><span style="font-size:38px">${S.icon}</span><div><h2 style="margin:0">${studySubj}</h2><div class="muted small">${esc(S.intro)}</div></div></div>
+    <div class="seg" style="margin-top:16px"><button class="on" data-sv="sum">핵심 요약</button><button data-sv="card">개념 카드</button></div>
+    <div id="svSum">${S.sec.map(x=>`<div class="sumsec"><h4>${esc(x.h)}</h4><ul>${x.b.map(b=>`<li>${esc(b)}</li>`).join("")}</ul></div>`).join("")}</div>
+    <div id="svCard" class="hidden"><p class="small muted">카드를 누르면 정답과 해설이 보입니다. <span class="kbd">Space</span> 뒤집기 · <span class="kbd">←</span><span class="kbd">→</span> 이동</p><div id="fcBox"></div></div>
+    <div class="btns" style="margin-top:18px"><button class="btn ${studied[studySubj]?"ghost":"soft"}" id="markStudied">${studied[studySubj]?"✔ 학습 완료됨":"학습 완료 표시"}</button><button class="btn" data-go="written" data-opt='${JSON.stringify({tab:"practice",subj:studySubj})}'>🎯 이 과목 문제 풀기</button></div></div>`;
+    $$("[data-sv]").forEach(b=>b.onclick=()=>{$$("[data-sv]").forEach(x=>x.classList.toggle("on",x===b));$("#svSum").classList.toggle("hidden",b.dataset.sv!=="sum");$("#svCard").classList.toggle("hidden",b.dataset.sv!=="card")});
+    $("#markStudied").onclick=()=>{studied[studySubj]=!studied[studySubj];saveAll();RENDER.study();toast(studied[studySubj]?"학습 완료로 표시했습니다":"표시를 해제했습니다")};
+    drawFc();
+  } else if(studyTab==="oral"){
+    const list=ORAL.filter(o=>o.cat===studyOcat);
+    v.innerHTML=head+`<div class="card"><p class="muted small" style="margin-top:0">구술은 질문 3개 정도를 말로 답하며 70% 이상이면 합격입니다(후기 기준). 질문마다 꼭 말해야 할 핵심 요소와 모범 답안을 정리했습니다.</p>
+    <div class="chips" style="margin-bottom:12px">${OCATS.map(c=>`<button class="chip ${c===studyOcat?"on":""}" data-oc="${c}">${c} <span style="opacity:.7">${ORAL.filter(o=>o.cat===c).length}</span></button>`).join("")}</div>
+    ${list.map(o=>`<div class="acc"><button>${esc(o.q)}</button><div><b class="small">핵심 요소</b><ul>${o.pts.map(p=>`<li>${esc(p)}</li>`).join("")}</ul><b class="small">모범 답안</b><p style="margin:4px 0">${esc(o.model)}</p><span class="src">출처: ${esc(o.src)}</span></div></div>`).join("")}
+    <div class="btns" style="margin-top:14px"><button class="btn ${studied["구술-"+studyOcat]?"ghost":"soft"}" id="markOral">${studied["구술-"+studyOcat]?"✔ 학습 완료됨":"학습 완료 표시"}</button><button class="btn" data-go="oral" data-opt='${JSON.stringify({tab:"practice",cat:studyOcat})}'>🎤 '${studyOcat}' 질문 연습하기</button></div></div>`;
+    $$("[data-oc]").forEach(b=>b.onclick=()=>{studyOcat=b.dataset.oc;RENDER.study()});
+    $$(".acc>button").forEach(b=>b.onclick=()=>b.parentElement.classList.toggle("open"));
+    $("#markOral").onclick=()=>{const k="구술-"+studyOcat;studied[k]=!studied[k];saveAll();RENDER.study()};
+  } else {
+    v.innerHTML=head+`<div class="card"><p class="muted small" style="margin-top:0">출발부터 피니시까지 구간 순서대로 정리했습니다. 아래 주제를 누르면 해당 위치로 이동합니다.</p>
+    <div class="chips" style="margin-bottom:6px">${SWIM_STUDY.map((x,i)=>`<button class="chip" data-jump="sw${i}">${esc(x.h.replace(/^\d+\.\s*/,"").replace(" ⚠️ 실격 1순위",""))}</button>`).join("")}</div>
+    ${SWIM_STUDY.map((x,i)=>`<div class="sumsec" id="sw${i}" style="scroll-margin-top:80px${x.h.includes("⚠️")?";border-color:var(--bad)":""}"><h4>${esc(x.h)} <span class="tag">${esc(x.tag||"")}</span></h4><ul>${x.b.map(b=>`<li>${esc(b)}</li>`).join("")}</ul></div>`).join("")}
+    <div class="btns" style="margin-top:14px"><button class="btn ${studied["실기"]?"ghost":"soft"}" id="markSwim">${studied["실기"]?"✔ 학습 완료됨":"학습 완료 표시"}</button><button class="btn" data-go="swim">⏱️ 페이스 계산기·실격 체크리스트</button></div></div>`;
+    $("#markSwim").onclick=()=>{studied["실기"]=!studied["실기"];saveAll();RENDER.study()};
+  }
+  $$("[data-jump]").forEach(b=>b.onclick=()=>document.getElementById(b.dataset.jump).scrollIntoView({behavior:"smooth"}));
+  $$("[data-st]").forEach(b=>b.onclick=()=>{studyTab=b.dataset.st;studySubj=null;RENDER.study()});
+  $$("[data-subj]").forEach(b=>b.onclick=()=>{studySubj=b.dataset.subj;RENDER.study()});
+  const bk=$("[data-back]");if(bk)bk.onclick=()=>{studySubj=null;RENDER.study()};
+};
+function drawFc(){
+  const box=$("#fcBox");if(!box)return;const it=BYID[fc.list[fc.i]];
+  box.innerHTML=`<div class="flash" id="flash" tabindex="0" role="button" aria-label="카드 뒤집기"><div class="inner"><div class="face"><span class="tag brand">카드 ${fc.i+1} / ${fc.list.length}</span><div class="q">${esc(it.q)}</div><div class="hint">눌러서 정답 보기 ↻</div></div><div class="face back"><span class="tag ok">정답</span><div class="q">${esc(it.opts[0])}</div><div class="small" style="color:var(--ink2)">${esc(it.exp)}${metaLine(it.id)}</div></div></div></div>
+  <div class="btns" style="justify-content:space-between"><button class="btn ghost sm" id="fcPrev">← 이전</button><button class="btn ghost sm" id="fcShuf">🔀 섞기</button><button class="btn ghost sm" id="fcNext">다음 →</button></div>`;
+  $("#flash").onclick=()=>$("#flash").classList.toggle("flip");
+  $("#fcPrev").onclick=()=>{fc.i=(fc.i-1+fc.list.length)%fc.list.length;drawFc()};
+  $("#fcNext").onclick=()=>{fc.i=(fc.i+1)%fc.list.length;drawFc()};
+  $("#fcShuf").onclick=()=>{fc.list=shuffle(fc.list);fc.i=0;drawFc();toast("카드를 섞었습니다")};
+}
+
+/* ---------- 필기 ---------- */
+let wTab="mock", wPick=["스포츠사회학","스포츠교육학","스포츠심리학","한국체육사","스포츠윤리"], pSubj=SUBJ[0], pN=20, pTimed=true, pInstant=true;
+let EX=null, exTimer=null;
+RENDER.written=(o)=>{
+  if(o&&o.tab)wTab=o.tab; if(o&&o.subj)pSubj=o.subj;
+  if(EX&&!EX.done){drawExam();return}
+  if(EX&&EX.done&&!(o&&o.tab)){drawResult();return}
+  EX=null;const v=$("#v-written");const nn=Object.keys(notes).length;
+  let body="";
+  if(wTab==="mock"){
+    body=`<div class="card"><h3 style="margin-top:0">실전 모의고사</h3><p class="muted">실제 시험과 같이 <b>5과목 × 20문항 = 100문항, 100분</b>입니다. 과목마다 40% 이상, 전체 60% 이상이면 합격입니다. 문항과 보기 순서는 매번 무작위로 섞입니다.</p>
+    <div class="field"><label>응시 과목 5개 선택 <span id="pickCnt" class="tag"></span></label><div class="chips" id="mockChips">${SUBJ.map(s=>`<button class="chip ${wPick.includes(s)?"on":""}" data-ms="${s}">${STUDY[s].icon} ${s}</button>`).join("")}</div></div>
+    <p class="small muted">💡 후기·안내글에서는 교육학·사회학·심리학·윤리·한국체육사 조합을 많이 추천합니다.</p>
+    <button class="btn" id="startMock">▶ 시험 시작 (100분)</button></div>`;
+  } else if(wTab==="practice"){
+    body=`<div class="card"><h3 style="margin-top:0">과목별 연습</h3><p class="muted">한 과목만 골라 연습합니다. '바로 채점'을 켜면 한 문제씩 정답과 해설을 바로 확인할 수 있습니다.</p>
+    <div class="field"><label>과목</label><div class="chips">${SUBJ.map(s=>`<button class="chip ${s===pSubj?"on":""}" data-ps="${s}">${STUDY[s].icon} ${s}</button>`).join("")}</div></div>
+    <div class="grid g3">
+      <div class="field"><label>문항 수</label><div class="seg" style="margin:0">${[10,20].map(n=>`<button data-pn="${n}" class="${pN===n?"on":""}">${n}문항</button>`).join("")}</div></div>
+      <div class="field"><label>시간</label><div class="seg" style="margin:0"><button data-pt="1" class="${pTimed?"on":""}">실전 속도 (문항당 1분)</button><button data-pt="0" class="${!pTimed?"on":""}">제한 없음</button></div></div>
+      <div class="field"><label>채점</label><div class="seg" style="margin:0"><button data-pi="1" class="${pInstant?"on":""}">바로 채점</button><button data-pi="0" class="${!pInstant?"on":""}">끝나고 채점</button></div></div>
+    </div>
+    <div class="btns"><button class="btn" id="startPrac">▶ 연습 시작</button><button class="btn ghost" data-go="study" data-opt='${JSON.stringify({subj:pSubj})}'>📖 ${pSubj} 먼저 공부하기</button></div></div>`;
+  } else {
+    body=`<div class="card"><h3 style="margin-top:0">오답 다시 풀기</h3><p class="muted">틀린 문제는 자동으로 오답노트에 모입니다. 오답노트에서 다시 맞히면 목록에서 빠집니다.</p>
+    ${nn?`<p><b>${nn}문항</b>이 쌓여 있습니다.</p><div class="btns"><button class="btn" id="startNotes">▶ 오답 ${Math.min(nn,50)}문항 풀기</button><button class="btn ghost" data-go="notes">📌 오답노트 보기</button></div>`:`<div class="empty"><div class="e">🎉</div>오답이 없습니다. 모의고사나 연습 문제를 먼저 풀어 보세요.</div>`}</div>`;
+  }
+  v.innerHTML=`<h2>📝 필기</h2><p class="lead">7과목 중 5과목을 선택하는 공통 이론 시험입니다.</p>
+  <div class="seg">${[["mock","실전 모의고사"],["practice","과목별 연습"],["notes","오답 다시 풀기"]].map(([k,t])=>`<button data-wt="${k}" class="${wTab===k?"on":""}">${t}</button>`).join("")}</div>${body}`;
+  $$("[data-wt]").forEach(b=>b.onclick=()=>{wTab=b.dataset.wt;RENDER.written()});
+  const upd=()=>{const c=$("#pickCnt");if(!c)return;c.textContent=wPick.length+" / 5";c.className="tag "+(wPick.length===5?"ok":"bad");$("#startMock").disabled=wPick.length!==5};
+  $$("[data-ms]").forEach(b=>b.onclick=()=>{const s=b.dataset.ms;if(wPick.includes(s))wPick=wPick.filter(x=>x!==s);else{if(wPick.length>=5){toast("5과목까지 선택할 수 있습니다");return}wPick.push(s)}b.classList.toggle("on",wPick.includes(s));upd()});upd();
+  $$("[data-ps]").forEach(b=>b.onclick=()=>{pSubj=b.dataset.ps;RENDER.written()});
+  $$("[data-pn]").forEach(b=>b.onclick=()=>{pN=+b.dataset.pn;RENDER.written()});
+  $$("[data-pt]").forEach(b=>b.onclick=()=>{pTimed=b.dataset.pt==="1";RENDER.written()});
+  $$("[data-pi]").forEach(b=>b.onclick=()=>{pInstant=b.dataset.pi==="1";RENDER.written()});
+  if($("#startMock"))$("#startMock").onclick=()=>{const subs=shuffle(wPick);startExam({mode:"mock",title:"실전 모의고사",items:subs.flatMap(s=>shuffle(WRITTEN[s].map((x,i)=>s+"#"+i))),limit:100*60,instant:false})};
+  if($("#startPrac"))$("#startPrac").onclick=()=>{const ids=shuffle(WRITTEN[pSubj].map((x,i)=>pSubj+"#"+i)).slice(0,pN);startExam({mode:"practice",title:pSubj+" 연습",items:ids,limit:pTimed?pN*60:null,instant:pInstant})};
+  if($("#startNotes"))$("#startNotes").onclick=startNotes;
+};
+function startNotes(){const ids=shuffle(Object.keys(notes).filter(id=>BYID[id])).slice(0,50);if(!ids.length)return;startExam({mode:"notes",title:"오답 다시 풀기",items:ids,limit:null,instant:true});show("written")}
+function startExam(c){
+  EX={...c,qs:c.items.map(id=>{const it=BYID[id];const o=shuffle(it.opts.map((t,i)=>({t,c:i===0})));return{id,s:it.s,q:it.q,exp:it.exp,o,ans:o.findIndex(x=>x.c)}}),pick:{},flag:{},i:0,start:Date.now(),done:false};
+  if(c.limit)EX.end=Date.now()+c.limit*1000;
+  clearInterval(exTimer);exTimer=setInterval(tickExam,1000);$("#examFlag").classList.add("on");
+  drawExam();
+}
+function tickExam(){if(!EX||EX.done)return;const el=$("#exClock");if(EX.end){const left=(EX.end-Date.now())/1000;if(el){el.textContent=fmt(left);el.parentElement.classList.toggle("low",left<=300)}if(left<=0){finishExam(true)}}else if(el){el.textContent=fmt((Date.now()-EX.start)/1000)}}
+function drawExam(){
+  const v=$("#v-written"),q=EX.qs[EX.i],answered=Object.keys(EX.pick).length,n=EX.qs.length;const shown=EX.instant&&EX.pick[EX.i]!=null;
+  let navHtml="",lastS="";EX.qs.forEach((x,k)=>{if(EX.mode==="mock"&&x.s!==lastS){navHtml+=`</div><div class="subjhead">${x.s}</div><div class="navgrid">`;lastS=x.s}
+    const st=EX.pick[k]!=null?(EX.instant?(EX.pick[k]===x.ans?"r":"w"):"ans"):"";navHtml+=`<button data-j="${k}" class="${st} ${k===EX.i?"cur":""} ${EX.flag[k]?"flag":""}" aria-label="${k+1}번">${k+1}</button>`});
+  v.innerHTML=`<div class="exam-bar"><span class="ttl">${esc(EX.title)}</span><span class="clock">${EX.end?"⏱":"⏲"} <span id="exClock">--:--</span></span><div class="bar"><i style="width:${answered/n*100}%"></i></div><span class="small muted">${answered}/${n} 답함</span><button class="btn warn sm" id="exSubmit">제출</button></div>
+  <div class="exam-grid"><div class="card qcard"><div class="qmeta"><span class="tag brand">${STUDY[q.s].icon} ${q.s}</span><span class="tag">${EX.i+1} / ${n}</span>${EX.flag[EX.i]?'<span class="tag warn">★ 다시 볼 문제</span>':""}</div>
+    <div class="qtext">${esc(q.q)}</div>
+    <div class="opts">${q.o.map((o,j)=>{let cls=EX.pick[EX.i]===j?"sel":"";if(shown){cls=j===q.ans?"right":EX.pick[EX.i]===j?"wrong":""}return `<button class="opt ${cls}" data-o="${j}" ${shown?"disabled":""}><span class="key">${j+1}</span><span>${esc(o.t)}</span></button>`}).join("")}</div>
+    ${shown?`<div class="explain ${EX.pick[EX.i]===q.ans?"ok":"bad"}"><b>${EX.pick[EX.i]===q.ans?"✔ 정답입니다":"✘ 오답입니다 · 정답 "+(q.ans+1)+"번"}</b><br>${esc(q.exp)}${metaLine(q.id)}</div>`:""}
+    <div class="qnav"><button class="btn ghost" id="exPrev" ${EX.i===0?"disabled":""}>← 이전</button><button class="btn ghost" id="exFlag">${EX.flag[EX.i]?"★ 표시 해제":"☆ 다시 볼 문제"}</button>${EX.i<n-1?`<button class="btn" id="exNext">다음 →</button>`:`<button class="btn warn" id="exSubmit2">제출하기</button>`}</div>
+    <p class="small muted" style="margin:14px 0 0">단축키: <span class="kbd">1</span>~<span class="kbd">4</span> 보기 선택 · <span class="kbd">←</span><span class="kbd">→</span> 이동 · <span class="kbd">F</span> 표시 · <a class="report" href="${reportUrl(q.id,q.q)}" target="_blank" rel="noopener">🚩 이 문제 신고</a></p></div>
+    <aside class="card side"><b>문항 지도</b><div style="margin-top:8px"><div class="navgrid">${navHtml}</div></div>
+    <div class="legend"><span><i style="background:var(--brand-soft)"></i>답함</span>${EX.instant?'<span><i style="background:var(--ok-soft)"></i>맞음</span><span><i style="background:var(--bad-soft)"></i>틀림</span>':""}<span><i style="background:var(--accent);border-radius:50%"></i>표시</span></div>
+    <button class="btn ghost sm" style="margin-top:12px;width:100%" id="exQuit">시험 그만두기</button></aside></div>`;
+  tickExam();
+  $$("[data-o]").forEach(b=>b.onclick=()=>pick(+b.dataset.o));
+  $$(".navgrid [data-j]").forEach(b=>b.onclick=()=>{EX.i=+b.dataset.j;drawExam();scrollTo({top:0,behavior:"smooth"})});
+  $("#exPrev").onclick=()=>move(-1);if($("#exNext"))$("#exNext").onclick=()=>move(1);
+  $("#exFlag").onclick=()=>{EX.flag[EX.i]=!EX.flag[EX.i];drawExam()};
+  $("#exSubmit").onclick=trySubmit;if($("#exSubmit2"))$("#exSubmit2").onclick=trySubmit;
+  $("#exQuit").onclick=async()=>{if(await modal({title:"시험을 그만둘까요?",body:"지금까지의 답안은 채점되지 않고 사라집니다.",ok:"그만두기",danger:true})){clearInterval(exTimer);EX=null;$("#examFlag").classList.remove("on");RENDER.written()}};
+}
+function pick(j){if(!EX||EX.done||(EX.instant&&EX.pick[EX.i]!=null))return;EX.pick[EX.i]=j;drawExam()}
+function move(d){const n=EX.i+d;if(n<0||n>=EX.qs.length)return;EX.i=n;drawExam()}
+document.addEventListener("keydown",e=>{
+  if(cur==="written"&&EX&&!EX.done&&!$("#backdrop").classList.contains("on")&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){
+    if(/^[1-4]$/.test(e.key)){pick(+e.key-1)}else if(e.key==="ArrowRight"){move(1)}else if(e.key==="ArrowLeft"){move(-1)}else if(e.key.toLowerCase()==="f"){EX.flag[EX.i]=!EX.flag[EX.i];drawExam()}
+  }
+  if(cur==="study"&&$("#flash")&&!$("#svCard").classList.contains("hidden")){if(e.key===" "){e.preventDefault();$("#flash").classList.toggle("flip")}else if(e.key==="ArrowRight")$("#fcNext").click();else if(e.key==="ArrowLeft")$("#fcPrev").click()}
+});
+async function trySubmit(){const un=EX.qs.length-Object.keys(EX.pick).length;const fl=Object.values(EX.flag).filter(Boolean).length;
+  if(await modal({title:"답안을 제출할까요?",body:(un?`아직 <b>${un}문항</b>을 풀지 않았습니다. `:"모든 문항에 답했습니다. ")+(fl?`다시 볼 문제로 표시한 문항이 ${fl}개 있습니다.`:""),ok:"제출하기",cancel:"계속 풀기"}))finishExam(false)}
+function finishExam(timeout){
+  if(!EX||EX.done)return;clearInterval(exTimer);EX.done=true;EX.used=(Date.now()-EX.start)/1000;$("#examFlag").classList.remove("on");
+  const per={};EX.qs.forEach((x,k)=>{per[x.s]=per[x.s]||{c:0,n:0};per[x.s].n++;const ok=EX.pick[k]===x.ans;if(ok)per[x.s].c++;
+    stats[x.s]=stats[x.s]||{c:0,n:0};if(EX.pick[k]!=null){stats[x.s].n++;if(ok)stats[x.s].c++}
+    if(ok){if(EX.mode==="notes")delete notes[x.id]}else{notes[x.id]={n:((notes[x.id]||{}).n||0)+1,t:Date.now()}}});
+  const c=EX.qs.filter((x,k)=>EX.pick[k]===x.ans).length;EX.per=per;EX.c=c;EX.score=pct(c,EX.qs.length);
+  EX.fails=Object.keys(per).filter(s=>per[s].c/per[s].n<0.4);EX.pass=EX.score>=60&&!EX.fails.length;
+  addHist({kind:"필기",mode:EX.mode,title:EX.title,score:EX.score,pass:EX.pass});saveAll();
+  if(timeout)toast("시험 시간이 끝나 자동 제출했습니다");setTimeout(maybeNudge,1500);
+  if(EX.mode==="mock"&&EX.pass){const q=store.get("questDone",{});q.s1=true;store.set("questDone",q)}
+  drawResult();scrollTo({top:0});
+}
+let rFilter="all";
+function drawResult(){
+  const v=$("#v-written"),n=EX.qs.length;const wrong=EX.qs.filter((x,k)=>EX.pick[k]!==x.ans).length;
+  v.innerHTML=`<div class="card"><div class="result-top">${ring(EX.score,EX.score,EX.pass?"var(--ok)":"var(--bad)")}<div style="flex:1;min-width:220px"><div class="muted small">${esc(EX.title)} · 100점 환산</div><div class="verdict ${EX.pass?"pass":"fail"}">${EX.pass?"🎉 합격 기준 통과":"💧 불합격"}</div>
+  <div class="stats"><div class="stat">맞힌 문항<b>${EX.c} / ${n}</b></div><div class="stat">걸린 시간<b>${fmt(EX.used)}</b></div><div class="stat">오답노트 추가<b>${wrong}문항</b></div></div>
+  <p class="small" style="margin:0">${EX.pass?"과목별 40% 이상, 전체 60% 이상을 모두 넘었습니다.":(EX.score<60?"전체 60점 기준에 못 미쳤습니다. ":"")+(EX.fails.length?`과락(40% 미만): <b>${EX.fails.join(", ")}</b>`:"")}</p></div></div>
+  ${Object.keys(EX.per).length>1?`<h3>과목별 점수</h3>${Object.entries(EX.per).map(([s,p])=>{const sc=pct(p.c,p.n);return `<div class="subjbar"><span>${s.replace("스포츠","")}</span><div class="bar"><i style="width:${sc}%;${sc<40?"background:var(--bad)":""}"></i></div><b>${sc}</b></div>`}).join("")}`:""}
+  <div class="btns" style="margin-top:16px">${wrong?`<button class="btn" id="reWrong">✘ 틀린 ${wrong}문항 다시 풀기</button>`:""}<button class="btn soft" id="reNew">🔀 새로 섞어 다시</button><button class="btn ghost" id="reHome">처음 화면</button></div></div>
+  <h3>문항별 해설</h3><div class="chips">${[["all","전체 "+n],["wrong","틀린 문제 "+wrong],["flag","표시한 문제 "+Object.values(EX.flag).filter(Boolean).length]].map(([k,t])=>`<button class="chip ${rFilter===k?"on":""}" data-rf="${k}">${t}</button>`).join("")}</div>
+  <div class="review">${EX.qs.map((x,k)=>{const ok=EX.pick[k]===x.ans;if(rFilter==="wrong"&&ok)return"";if(rFilter==="flag"&&!EX.flag[k])return"";
+    return `<div class="ritem"><div class="qmeta"><span class="tag ${ok?"ok":"bad"}">${ok?"✔ 정답":EX.pick[k]==null?"– 미응답":"✘ 오답"}</span><span class="tag">${k+1}번 · ${x.s}</span></div><div class="rq">${esc(x.q)}</div>
+    <div class="ra">${EX.pick[k]!=null&&!ok?`<span class="fail">내 답: ${EX.pick[k]+1}. ${esc(x.o[EX.pick[k]].t)}</span><br>`:""}<span class="pass">정답: ${x.ans+1}. ${esc(x.o[x.ans].t)}</span></div>
+    <button class="btn sm ghost" style="margin-top:8px" data-ex="${k}">💡 해설 보기</button><div class="explain hidden" id="rx${k}">${esc(x.exp)}${metaLine(x.id)}</div></div>`}).join("")||`<div class="empty">해당하는 문항이 없습니다.</div>`}</div>`;
+  $$("[data-rf]").forEach(b=>b.onclick=()=>{rFilter=b.dataset.rf;drawResult()});
+  $$("[data-ex]").forEach(b=>b.onclick=()=>{const e=$("#rx"+b.dataset.ex);e.classList.toggle("hidden");b.textContent=e.classList.contains("hidden")?"💡 해설 보기":"해설 닫기"});
+  if($("#reWrong"))$("#reWrong").onclick=()=>{const ids=EX.qs.filter((x,k)=>EX.pick[k]!==x.ans).map(x=>x.id);rFilter="all";startExam({mode:"notes",title:"틀린 문제 다시 풀기",items:shuffle(ids),limit:null,instant:true})};
+  $("#reNew").onclick=()=>{const c={mode:EX.mode,title:EX.title,limit:EX.limit,instant:EX.instant};const ids=EX.mode==="mock"?shuffle(wPick).flatMap(s=>shuffle(WRITTEN[s].map((x,i)=>s+"#"+i))):shuffle(EX.qs.map(x=>x.id));rFilter="all";startExam({...c,items:ids})};
+  $("#reHome").onclick=()=>{EX=null;rFilter="all";RENDER.written()};
+}
+
+/* ---------- 구술 ---------- */
+let oTab="mock", oCat="전체", oN=5, oTimed=true, OR=null, orTimer=null;
+const OSEC=90;
+RENDER.oral=(o)=>{
+  if(o&&o.tab)oTab=o.tab;if(o&&o.cat)oCat=o.cat;
+  if(OR&&!OR.done){drawOral();return}
+  OR=null;const v=$("#v-oral");
+  const body=oTab==="mock"?`<div class="card"><h3 style="margin-top:0">구술 모의면접</h3><p class="muted">후기 기준으로 실제 구술은 질문 3개 내외, 합격 기준은 <b>70% 이상</b>입니다. 규정 1문항 + 이론·지도·안전 1문항 + 무작위 1문항을 뽑아 문항당 90초 동안 답합니다.</p>
+    <ol class="small muted"><li>질문을 보고 면접관에게 말하듯 소리 내어 답합니다.</li><li>시간이 끝나거나 '답변 완료'를 누르면 핵심 요소 체크리스트가 나옵니다.</li><li>내가 말한 요소를 체크하면 점수가 계산됩니다.</li></ol>
+    <div class="btns"><button class="btn" id="oStart">▶ 면접 시작 (3문항)</button><button class="btn ghost" data-go="study" data-opt='{}' id="oStudy">📖 구술 먼저 공부하기</button></div></div>`
+   :`<div class="card"><h3 style="margin-top:0">분야별 연습</h3>
+    <div class="field"><label>분야</label><div class="chips">${["전체",...OCATS].map(c=>`<button class="chip ${c===oCat?"on":""}" data-oc="${c}">${c} <span style="opacity:.7">${c==="전체"?ORAL.length:ORAL.filter(x=>x.cat===c).length}</span></button>`).join("")}</div></div>
+    <div class="grid g2"><div class="field"><label>문항 수</label><div class="seg" style="margin:0">${[5,10,0].map(n=>`<button data-on="${n}" class="${oN===n?"on":""}">${n||"전부"}</button>`).join("")}</div></div>
+    <div class="field"><label>답변 시간</label><div class="seg" style="margin:0"><button data-ot="1" class="${oTimed?"on":""}">문항당 90초</button><button data-ot="0" class="${!oTimed?"on":""}">제한 없음</button></div></div></div>
+    <button class="btn" id="oPrac">▶ 연습 시작</button></div>`;
+  v.innerHTML=`<h2>🎤 구술</h2><p class="lead">실기 직후 구술장에서 수영 규정·이론·지도 방법·안전에 대한 질문에 말로 답합니다. 질문 은행 ${ORAL.length}개.</p>
+  <div class="seg">${[["mock","모의면접"],["practice","분야별 연습"]].map(([k,t])=>`<button data-otab="${k}" class="${oTab===k?"on":""}">${t}</button>`).join("")}</div>${body}`;
+  $$("[data-otab]").forEach(b=>b.onclick=()=>{oTab=b.dataset.otab;RENDER.oral()});
+  $$("[data-oc]").forEach(b=>b.onclick=()=>{oCat=b.dataset.oc;RENDER.oral()});
+  $$("[data-on]").forEach(b=>b.onclick=()=>{oN=+b.dataset.on;RENDER.oral()});
+  $$("[data-ot]").forEach(b=>b.onclick=()=>{oTimed=b.dataset.ot==="1";RENDER.oral()});
+  if($("#oStudy"))$("#oStudy").onclick=e=>{e.stopPropagation();studyTab="oral";go("study")};
+  if($("#oStart"))$("#oStart").onclick=()=>{const g=shuffle(ORAL.filter(x=>x.cat==="규정"))[0],t=shuffle(ORAL.filter(x=>x.cat!=="규정"))[0],r=shuffle(ORAL.filter(x=>x!==g&&x!==t))[0];startOral({mode:"mock",title:"구술 모의면접",qs:shuffle([g,t,r]),timed:true})};
+  if($("#oPrac"))$("#oPrac").onclick=()=>{let pool=shuffle(oCat==="전체"?ORAL:ORAL.filter(x=>x.cat===oCat));if(oN)pool=pool.slice(0,oN);startOral({mode:"practice",title:`구술 연습 · ${oCat}`,qs:pool,timed:oTimed})};
+};
+function startOral(c){OR={...c,i:0,got:[],phase:"ask",done:false};drawOral()}
+function stopOral(){clearInterval(orTimer);OR=null}
+function drawOral(){
+  const v=$("#v-oral"),q=OR.qs[OR.i],n=OR.qs.length;clearInterval(orTimer);
+  const top=`<div class="exam-bar"><span class="ttl">${esc(OR.title)}</span><span class="tag">${OR.i+1} / ${n}</span><span class="tag brand">${q.cat}</span><div class="bar"><i style="width:${OR.i/n*100}%"></i></div><button class="btn ghost sm" id="oQuit">그만두기</button></div>`;
+  if(OR.phase==="ask"){
+    let left=OSEC;
+    v.innerHTML=top+`<div class="card"><div class="muted small">면접관 질문</div><div class="oralq">🎤 “${esc(q.q)}”</div>
+    <div class="oral-timer">${OR.timed?`<div class="ring sm" id="oRing" style="--p:100"><span id="oClock">${left}</span></div><div class="small muted">남은 시간(초)<br>면접관에게 말하듯 소리 내어 답해 보세요.</div>`:`<div class="small muted">시간 제한 없이 충분히 답해 보세요.</div>`}</div>
+    <textarea id="oMemo" placeholder="답변 메모 (선택) — 말하면서 키워드를 적어 두면 채점할 때 편합니다"></textarea>
+    <div class="btns" style="margin-top:12px;justify-content:flex-end"><button class="btn" id="oDone">답변 완료 → 채점</button></div></div>`;
+    if(OR.timed)orTimer=setInterval(()=>{left--;const c=$("#oClock");if(c){c.textContent=left;$("#oRing").style.setProperty("--p",left/OSEC*100);if(left<=10)$("#oRing").style.setProperty("--c","var(--bad)")}if(left<=0){clearInterval(orTimer);toast("답변 시간이 끝났습니다");toCheck()}},1000);
+    $("#oDone").onclick=toCheck;
+  } else {
+    v.innerHTML=top+`<div class="card"><div class="muted small">채점</div><div class="oralq" style="font-size:18px">“${esc(q.q)}”</div>
+    ${OR.memo?`<div class="explain"><b>내 메모</b><br>${esc(OR.memo)}</div>`:""}
+    <h3>내가 말한 핵심 요소를 체크하세요</h3><div class="checks">${q.pts.map((p,j)=>`<label><input type="checkbox" value="${j}"><span>${esc(p)}</span></label>`).join("")}</div>
+    <button class="btn ghost sm" id="oExpB">💡 모범 답안 보기</button><div class="explain hidden" id="oExp">${esc(q.model)}<div class="meta-line"><span class="src">근거: ${esc(q.src)}</span><a class="report" href="${reportUrl(q.id,q.q)}" target="_blank" rel="noopener">🚩 오류·저작권 신고</a></div></div>
+    <div class="btns" style="margin-top:14px;justify-content:flex-end"><button class="btn" id="oNext">${OR.i<n-1?"다음 질문 →":"결과 보기 🏁"}</button></div></div>`;
+    $("#oExpB").onclick=()=>{const e=$("#oExp");e.classList.toggle("hidden");$("#oExpB").textContent=e.classList.contains("hidden")?"💡 모범 답안 보기":"모범 답안 닫기"};
+    $("#oNext").onclick=()=>{OR.got.push($$(".checks input:checked").length);OR.i++;if(OR.i<n){OR.phase="ask";drawOral()}else oResult()};
+  }
+  $("#oQuit").onclick=async()=>{if(await modal({title:"구술 연습을 그만둘까요?",body:"지금까지의 채점은 저장되지 않습니다.",ok:"그만두기"})){stopOral();RENDER.oral()}};
+  function toCheck(){clearInterval(orTimer);OR.memo=$("#oMemo")?$("#oMemo").value.trim():"";OR.phase="check";drawOral()}
+}
+function oResult(){
+  OR.done=true;const sc=OR.qs.map((q,i)=>OR.got[i]/q.pts.length*100);const total=Math.round(sc.reduce((a,b)=>a+b,0)/sc.length*10)/10;const pass=total>=70;
+  addHist({kind:"구술",mode:OR.mode,title:OR.title,score:total,pass});setTimeout(maybeNudge,1500);
+  if(OR.mode==="mock"&&pass){const q=store.get("questDone",{});q.s3=true;store.set("questDone",q)}
+  const v=$("#v-oral");
+  v.innerHTML=`<div class="card"><div class="result-top">${ring(total,total,pass?"var(--ok)":"var(--bad)")}<div><div class="muted small">${esc(OR.title)} · 자가 채점</div><div class="verdict ${pass?"pass":"fail"}">${pass?"🎉 70점 기준 통과":"💧 70점 미만"}</div><p class="small muted" style="margin:4px 0 0">실제 구술은 면접관이 내용의 정확성과 답변 태도를 함께 평가합니다.</p></div></div>
+  <div class="btns" style="margin-top:14px"><button class="btn" id="oAgain">🔀 새 질문으로 다시</button><button class="btn ghost" id="oBack">처음 화면</button></div></div>
+  <h3>질문별 결과</h3>${OR.qs.map((q,i)=>`<div class="ritem"><div class="qmeta"><span class="tag ${sc[i]>=70?"ok":"bad"}">${Math.round(sc[i])}점</span><span class="tag">${q.cat}</span><span class="tag">핵심 요소 ${OR.got[i]}/${q.pts.length}</span></div><div class="rq">${esc(q.q)}</div>
+  <button class="btn sm ghost" style="margin-top:8px" data-oe="${i}">💡 해설 보기</button><div class="explain hidden" id="oe${i}"><b>핵심 요소</b><ul style="margin:4px 0 8px;padding-left:18px">${q.pts.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>${esc(q.model)}<br><span class="src">출처: ${esc(q.src)}</span></div></div>`).join("")}`;
+  $$("[data-oe]").forEach(b=>b.onclick=()=>{const e=$("#oe"+b.dataset.oe);e.classList.toggle("hidden");b.textContent=e.classList.contains("hidden")?"💡 해설 보기":"해설 닫기"});
+  $("#oAgain").onclick=()=>{const m=OR.mode;OR=null;oTab=m==="mock"?"mock":"practice";RENDER.oral();(m==="mock"?$("#oStart"):$("#oPrac")).click()};
+  $("#oBack").onclick=()=>{OR=null;RENDER.oral()};scrollTo({top:0});
+}
+
+/* ---------- 실기 ---------- */
+const STROKES=[["접영","#7c5cff"],["배영","#0b74d1"],["평영","#12a58c"],["자유형","#f08c00"]];
+const RATIO=[.235,.26,.295,.21];
+const CHECK=["그랩 스타트 후 15m 안에 머리가 수면 위로 나온다","접영: 양팔을 동시에 돌리고 다리도 동시에 찬다","접영 → 배영 전환: 양손 동시 터치","배영: 턴 동작 외에는 등을 댄 자세를 유지한다","배영 → 평영 전환: 등을 댄 자세로 벽을 터치한다","평영: 출발·턴 후 돌핀킥은 1회만 한다","평영: 팔·다리를 동시에 좌우 대칭으로 움직인다","평영 → 자유형 전환: 양손 동시 터치","턴할 때 데크(벽 위)를 잡지 않는다","목표 기록보다 3초 이상 여유가 있다"];
+RENDER.swim=()=>{
+  const p=store.get("pace",{g:"m",t:[22,24,27,19]});const ck=store.get("checklist",{});
+  const v=$("#v-swim");
+  v.innerHTML=`<h2>🏊 실기 준비</h2><p class="lead">개인혼영(IM) 100m를 제한 시간 안에, 규정대로 완영해야 합니다. 내 구간 기록을 넣어 합격 가능성을 확인해 보세요.</p>
+  <div class="grid">
+  <div class="card"><h3 style="margin-top:0">⏱️ IM 100m 페이스 계산기</h3>
+    <div class="field"><label>성별 (제한 시간)</label><div class="seg" style="margin:0"><button data-g="m" class="${p.g==="m"?"on":""}">남자 1:30</button><button data-g="f" class="${p.g==="f"?"on":""}">여자 1:40</button></div></div>
+    <p class="small muted" style="margin:0 0 8px">각 25m 구간 예상 기록(초, 출발·턴 포함)을 입력하세요.</p>
+    <div class="pace-in">${STROKES.map(([s,c],i)=>`<label class="numin" style="border-left:4px solid ${c}"><span>${i+1}. ${s}</span><input type="number" inputmode="decimal" step="0.1" min="10" max="60" value="${p.t[i]}" data-t="${i}" aria-label="${s} 25m 기록"></label>`).join("")}</div>
+    <div id="paceOut"></div>
+  </div>
+  <div class="card"><h3 style="margin-top:0">✅ 실격 방지 체크리스트</h3><p class="small muted" style="margin-top:0">연습에서 확실히 지켜지는 항목을 체크하세요. 이 브라우저에 저장됩니다.</p>
+    <div class="checks" id="ckList">${CHECK.map((c,i)=>`<label><input type="checkbox" data-ck="${i}" ${ck[i]?"checked":""}><span>${esc(c)}</span></label>`).join("")}</div>
+    <div class="bar" style="margin-top:8px"><i id="ckBar"></i></div><p class="small muted" id="ckTxt"></p></div>
+  <div class="card" id="logCard"></div>
+  <div class="card"><h3 style="margin-top:0">📖 실기 핵심 정리</h3>${SWIM_STUDY.map(x=>`<div class="acc"><button>${esc(x.h)}</button><div><ul>${x.b.map(b=>`<li>${esc(b)}</li>`).join("")}</ul></div></div>`).join("")}</div>
+  </div>`;
+  drawLog();
+  $$("[data-g]").forEach(b=>b.onclick=()=>{p.g=b.dataset.g;store.set("pace",p);RENDER.swim()});
+  $$("[data-t]").forEach(i=>i.oninput=()=>{p.t[+i.dataset.t]=parseFloat(i.value)||0;store.set("pace",p);drawPace(p)});
+  $$(".acc>button").forEach(b=>b.onclick=()=>b.parentElement.classList.toggle("open"));
+  const updCk=()=>{const n=$$("[data-ck]:checked").length;$("#ckBar").style.width=n/CHECK.length*100+"%";$("#ckTxt").textContent=`${n} / ${CHECK.length} 완료`+(n===CHECK.length?" — 실기 준비 완료! 🎉":"")};
+  $$("[data-ck]").forEach(i=>i.onchange=()=>{ck[i.dataset.ck]=i.checked;store.set("checklist",ck);updCk()});updCk();
+  drawPace(p);
+};
+/* 훈련 일지 */
+const SRC_DEV=["직접 측정","애플워치","갤럭시워치","갤럭시핏","미밴드","기타 기기"];
+const parseTime=s=>{s=String(s||"").trim();if(!s)return null;const m=s.match(/^(\d+)[:분]\s*(\d+(?:\.\d+)?)\s*초?$/);if(m)return +m[1]*60+ +m[2];const n=parseFloat(s);return isNaN(n)?null:n};
+const fmtT=t=>t==null?"-":Math.floor(t/60)+":"+(t%60).toFixed(1).padStart(4,"0");
+function drawLog(){
+  const box=$("#logCard");if(!box)return;const log=store.get("swimlog",[]).sort((a,b)=>b.d.localeCompare(a.d));const p=store.get("pace",{g:"m"});const lim=p.g==="f"?100:90;
+  const today=new Date();const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+  const wk=new Date(today);wk.setDate(today.getDate()-6);const wDist=log.filter(x=>x.d>=iso(wk)).reduce((a,x)=>a+(+x.m||0),0);
+  let streak=0;const days=new Set(log.map(x=>x.d));for(let d=new Date(today);days.has(iso(d));d.setDate(d.getDate()-1))streak++;
+  const ims=log.filter(x=>x.im!=null).slice().reverse();const best=ims.length?Math.min(...ims.map(x=>x.im)):null;
+  // 차트
+  let chart="";if(ims.length>=2){const W=600,H=170,P=28;const ys=ims.map(x=>x.im).concat([lim]);const lo=Math.min(...ys)-2,hi=Math.max(...ys)+2;const X=i=>P+i*(W-2*P)/(ims.length-1),Y=v=>P/2+(hi-v)/(hi-lo)*(H-P);
+    chart=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;margin-top:8px" role="img" aria-label="IM 100m 기록 추이"><line x1="${P}" x2="${W-P}" y1="${Y(lim)}" y2="${Y(lim)}" stroke="var(--bad)" stroke-dasharray="5 4"/><text x="${W-P}" y="${Y(lim)-5}" text-anchor="end" font-size="12" fill="var(--bad)">제한 ${lim}초</text>
+    <polyline fill="none" stroke="var(--brand)" stroke-width="3" stroke-linejoin="round" points="${ims.map((x,i)=>X(i)+","+Y(x.im)).join(" ")}"/>${ims.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x.im)}" r="4.5" fill="var(--surface)" stroke="var(--brand)" stroke-width="2.5"><title>${x.d} ${fmtT(x.im)}</title></circle>`).join("")}
+    <text x="${P}" y="${H-4}" font-size="11" fill="var(--muted)">${ims[0].d.slice(5)}</text><text x="${W-P}" y="${H-4}" text-anchor="end" font-size="11" fill="var(--muted)">${ims[ims.length-1].d.slice(5)}</text></svg>`}
+  box.innerHTML=`<h3 style="margin-top:0">📒 훈련 일지</h3><p class="small muted" style="margin-top:0">매일 연습 기록을 남기세요. 워치·헬스 앱의 수영 기록(거리, IM 100m 기록)을 보고 옮겨 적으면 됩니다. 기록은 이 브라우저에만 저장되니 가끔 '백업 저장'을 해 두세요.</p>
+  <div class="stats"><div class="stat">최근 7일 거리<b>${wDist.toLocaleString()}m</b></div><div class="stat">연속 기록<b>${streak}일</b></div><div class="stat">IM 100m 최고<b>${fmtT(best)}</b></div><div class="stat">총 기록<b>${log.length}회</b></div></div>
+  ${chart||`<p class="small muted">IM 100m 기록을 두 번 이상 입력하면 기록 추이 그래프가 나타납니다.</p>`}
+  <form id="logForm" class="grid g4" style="margin-top:12px;align-items:end">
+    <label class="numin"><span>날짜</span><input type="date" name="d" value="${iso(today)}" required style="font-size:16px"></label>
+    <label class="numin"><span>총 거리 (m)</span><input type="number" name="m" inputmode="numeric" min="0" step="25" placeholder="1800"></label>
+    <label class="numin"><span>IM 100m 기록</span><input type="text" name="im" inputmode="decimal" placeholder="1:28.5 또는 88.5"></label>
+    <label class="numin"><span>기록 출처</span><select name="src" class="selin" style="font-size:16px">${SRC_DEV.map(s=>`<option>${s}</option>`).join("")}</select></label>
+    <label class="numin" style="grid-column:1/-1"><span>메모 (드릴, 턴 연습, 컨디션 등)</span><input type="text" name="memo" maxlength="200" placeholder="예: 배영→평영 오픈 턴 10회, 평영 풀아웃 돌핀킥 1회 확인" style="font-size:16px;font-weight:500"></label>
+    <div class="btns" style="grid-column:1/-1"><button class="btn" type="submit">＋ 기록 추가</button><button class="btn ghost" type="button" data-open-data>💾 백업 관리</button></div>
+  </form>
+  ${log.length?`<div class="tblwrap" style="margin-top:12px"><table><thead><tr><th>날짜</th><th>거리</th><th>IM 100m</th><th>출처</th><th>메모</th><th></th></tr></thead><tbody>${log.slice(0,30).map((x,i)=>`<tr><td>${x.d.slice(5)}</td><td>${x.m?(+x.m).toLocaleString()+"m":"-"}</td><td>${x.im!=null?`<b class="${x.im<=lim-3?"pass":x.im<=lim?"":"fail"}">${fmtT(x.im)}</b>`:"-"}</td><td class="small">${esc(x.src||"")}</td><td class="small">${esc(x.memo||"")}</td><td><button class="btn sm ghost" data-ldel="${esc(x.id)}" aria-label="삭제">✕</button></td></tr>`).join("")}</tbody></table></div>`:""}`;
+  $("#logForm").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const im=parseTime(f.get("im"));if(f.get("im")&&im==null){toast("IM 기록은 1:28.5 또는 88.5 형식으로 입력하세요");return}
+    if(!f.get("m")&&im==null&&!f.get("memo")){toast("거리, 기록, 메모 중 하나는 입력하세요");return}
+    const L=store.get("swimlog",[]);L.push({id:Date.now().toString(36),d:f.get("d"),m:+f.get("m")||0,im,src:f.get("src"),memo:String(f.get("memo")||"").slice(0,200)});store.set("swimlog",L);touch();drawLog();toast(im!=null&&im<=lim?"기록 저장! 제한 시간 안이에요 💪":"기록을 저장했습니다");maybeNudge()};
+  $$("[data-ldel]").forEach(b=>b.onclick=async()=>{if(await modal({title:"이 기록을 삭제할까요?",body:"삭제한 기록은 되돌릴 수 없습니다.",ok:"삭제",danger:true})){store.set("swimlog",store.get("swimlog",[]).filter(x=>x.id!==b.dataset.ldel));touch();drawLog()}});
+}
+function drawPace(p){
+  const lim=p.g==="m"?90:100;const tot=p.t.reduce((a,b)=>a+(+b||0),0);const margin=lim-tot;const scale=Math.max(tot,lim)*1.04;
+  const st=margin>=3?["ok","안정권","기준보다 여유가 있습니다. 규정 위반(턴·터치)만 조심하세요."]:margin>=0?["warn","아슬아슬","0.1초 차이로도 떨어질 수 있습니다. 3초 이상 여유를 목표로 하세요."]:["bad","기준 초과","현재 기록으로는 불합격입니다. 가장 느린 구간부터 줄여 보세요."];
+  const safe=lim-3;const slow=p.t.map((t,i)=>t-safe*RATIO[i]);const wi=slow.indexOf(Math.max(...slow));
+  $("#paceOut").innerHTML=`<div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:16px"><span class="kpi">${Math.floor(tot/60)}분 ${(tot%60).toFixed(1)}초</span><span class="tag ${st[0]}">${st[1]} · ${margin>=0?"여유 "+margin.toFixed(1)+"초":"초과 "+(-margin).toFixed(1)+"초"}</span></div>
+  <div class="splitbar">${p.t.map((t,i)=>`<div style="width:${(+t||0)/scale*100}%;background:${STROKES[i][1]}">${STROKES[i][0]} ${(+t||0).toFixed(1)}</div>`).join("")}<span class="limitline" style="left:${lim/scale*100}%" title="제한 시간"></span></div>
+  <p class="small muted" style="margin:0">빨간 선 = 제한 시간 ${lim}초</p><p>${st[2]}</p>
+  <div class="explain"><b>안전 목표 ${safe}초 기준 구간 목표</b> (일반적인 IM 구간 비율 참고값)<br>${STROKES.map(([s],i)=>`${s} ${(safe*RATIO[i]).toFixed(1)}초`).join(" · ")}<br><span class="small">목표 대비 가장 느린 구간: <b>${STROKES[wi][0]}</b> (${slow[wi]>0?"+"+slow[wi].toFixed(1)+"초":"목표 이내"})</span></div>`;
+}
+
+/* ---------- 퀘스트 ---------- */
+RENDER.quest=()=>{
+  const done=store.get("questDone",{});const open=store.get("questOpen","s1");
+  $("#v-quest").innerHTML=`<h2>🗺️ 퀘스트 맵</h2><p class="lead">자격증까지의 전체 과정입니다. 단계를 누르면 클리어 조건과 응시자 후기에서 공통으로 나온 주의사항(함정 카드)을 볼 수 있습니다.</p>
+  <div class="steps">${STAGES.map(s=>`<div class="step card ${done[s.id]?"done":""} ${open===s.id?"open":""}" data-sid="${s.id}"><span class="dot">${done[s.id]?"✔":""}</span>
+   <button class="head" aria-expanded="${open===s.id}"><span class="ic">${s.ic}</span><span style="flex:1"><span class="muted small">${s.lv}</span><br><b style="font-size:18px">${s.nm}</b></span>${done[s.id]?'<span class="tag ok">CLEAR</span>':""}<span class="muted">${open===s.id?"－":"＋"}</span></button>
+   <div class="body"><p style="margin-top:0">${s.mission}</p><div class="stats">${s.stats.map(([k,v])=>`<div class="stat">${k}<b>${v}</b></div>`).join("")}</div>
+   <h3>✅ 클리어 조건</h3><ul>${s.clear.map(c=>`<li>${c}</li>`).join("")}</ul>
+   <h3>⚠️ 함정 카드</h3>${s.traps.map(([t,d,src])=>`<div class="trap"><b>${t}</b>${d}<br>${src.map(x=>`<span class="src">${x}</span>`).join("")}</div>`).join("")}
+   <div class="btns" style="margin-top:14px">${s.study?`<button class="btn soft" data-go="study" data-opt='${JSON.stringify(s.study)}'>📖 공부하기</button>`:""}${s.go?`<button class="btn soft" data-go="${s.go[0]}">${s.go[1]}</button>`:""}<button class="btn ${done[s.id]?"ghost":""}" data-clear="${s.id}">${done[s.id]?"클리어 취소":"🏁 클리어 표시"}</button></div></div></div>`).join("")}</div>`;
+  $$(".step .head").forEach(b=>b.onclick=()=>{const id=b.parentElement.dataset.sid;store.set("questOpen",open===id?"":id);RENDER.quest()});
+  $$("[data-clear]").forEach(b=>b.onclick=()=>{done[b.dataset.clear]=!done[b.dataset.clear];store.set("questDone",done);RENDER.quest();if(done[b.dataset.clear])toast("스테이지 클리어! 🎉")});
+};
+const STAGES=[
+ {id:"s0",ic:"🎒",lv:"준비",nm:"원서 준비",mission:"응시 자격을 확인하고 시행계획 공고가 나오면 필기 원서를 접수합니다.",
+  clear:["만 18세 이상이면 전공 제한 없이 응시 가능","같은 등급은 1년에 1종목만 취득(하계·동계 중복 불가), 접수 후 종목 변경 불가","2026년부터 실기·구술은 같은 종목에 1인 1자격등급만 응시"],
+  stats:[["응시 자격","만 18세 이상"],["2027 공고","1~3월 예상"],["사이트","sqms.kspo.or.kr"]],go:["schedule","📅 2027 일정 보기"],
+  traps:[["접수 기간이 매우 짧다","2026년 2급 필기 원서접수는 4월 2일 하루(10:00~18:00)뿐이었습니다.",["공단 연간일정"]],["1년에 한 번뿐인 시험","떨어지면 다음 해를 기다려야 하므로 일정을 여유 있게 세우세요.",["뉴두잉스윔 후기"]],["졸업예정자 서류","졸업예정자는 다음 해 2월 말까지 졸업증명서를 내야 하며, 내지 않으면 합격이 취소됩니다.",["공단 자격 안내"]]]},
+ {id:"s1",ic:"📝",lv:"Stage 1",nm:"필기시험",mission:"7과목 중 5과목을 골라 시험을 봅니다. 수영과 관계없는 공통 이론 시험입니다.",
+  clear:["과목마다 만점의 40% 이상","전체 총점의 60% 이상","합격하면 다음 해 필기 1회 면제"],
+  stats:[["과목","7개 중 5개"],["문항·시간","100문항 · 100분"],["수수료","25,000원"],["합격률","약 37% (2024, 블로그)"]],study:{},go:["written","📝 모의고사 풀기"],
+  traps:[["과락 40%를 조심","평균이 60점을 넘어도 한 과목이라도 40% 미만이면 불합격입니다.",["공단 자격 안내"]],["과목 선택 조합","교육학·사회학·심리학·윤리·한국체육사 조합을 많이 추천합니다. 생리학·역학은 원리·계산 문제가 있어 비전공자에게 부담이 큽니다.",["glasswallet 안내"]],["기출 3개년 반복","최근 3개년 기출 반복 풀이를 공통으로 권합니다. 같은 개념이 사례만 바뀌어 다시 나옵니다.",["glasswallet 안내","교재 소개"]]]},
+ {id:"s2",ic:"🏊",lv:"Stage 2 · 보스",nm:"실기시험",mission:"개인혼영(IM) 100m를 제한 시간 안에, 규정에 맞는 영법으로 완영합니다.",
+  clear:["IM 100m: 접영 → 배영 → 평영 → 자유형 각 25m","남자 1분 30초 · 여자 1분 40초 이내 (후기 기준)","실기·구술 각각 70% 이상"],
+  stats:[["종목","IM 100m"],["제한 시간","남 1:30 / 여 1:40"],["수수료","45,000원"],["검정 기간","5월 말~7월 초"]],go:["swim","⏱️ 페이스 계산기"],
+  traps:[["0.1초라도 넘으면 불합격","기록이 기준을 넘으면 영법이 좋아도 불합격입니다.",["뉴두잉스윔 후기","클리앙 후기"]],["배영 → 평영 턴 실격","가장 많이 언급되는 실격 구간입니다. 등을 댄 자세로 터치하고, 사이드 턴 연습을 권합니다.",["클리앙 후기","wonder1976"]],["영법별 실격 규정","평영 출발·턴 후 돌핀킥 1회, 접영·평영 양손 동시 터치, 잠영 15m 이내.",["wonder1976"]],["출발 신호가 빠르다","'준비' 후 1~2초 만에 출발음이 울렸다는 후기가 있습니다.",["alterant 후기"]],["대기 시간과 컨디션","전자기기 제출·샤워 후 30분 이상 대기합니다. 실기 후 과호흡을 겪은 응시자도 있었습니다.",["alterant 후기"]],["체력 분배와 테이퍼링","배분 예시: 접영 80%·배영 90%·평영 100%·자유형 120%. 3일 전부터 강도를 60~80%로.",["클리앙 후기"]]]},
+ {id:"s3",ic:"🎤",lv:"Stage 3",nm:"구술시험",mission:"실기 직후 구술장으로 이동해 수영 규정·이론·지도 방법 질문에 말로 답합니다.",
+  clear:["만점의 70% 이상","후기 기준 3문항 출제(2024: 수영 종목, 전면저항, 접영)"],
+  stats:[["문항","약 3문항 (후기)"],["합격 기준","70% 이상"],["범위","규정·이론·지도·안전"]],go:["oral","🎤 모의면접"],
+  traps:[["규정만 외우면 감점","접영 규칙만 외웠다가 접영 원리 질문에 감점받았다는 후기가 있습니다.",["alterant 후기"]],["족보 모으기","인터넷 구술 족보와 수영 오픈채팅 경향을 모아 대비하라는 후기가 많습니다.",["클리앙 후기","wonder1976"]],["물을 챙기기","실기 직후 바로 구술을 봅니다. 물을 안 가져가 목이 탔다는 후기가 있습니다.",["alterant 후기"]]]},
+ {id:"s4",ic:"🎓",lv:"Stage 4",nm:"연수",mission:"이론 수업과 현장실습을 합쳐 90시간 연수를 이수합니다.",
+  clear:["연수 과정의 90% 이상 출석","연수 태도·체육 지도·현장실습 평가 각각 60% 이상","필기 합격 연도 12월 31일부터 3년 이내 이수"],
+  stats:[["시간","90시간"],["연수비","200,000원"],["등록","7월 말"],["기간","8월~10월"]],
+  traps:[["등록 경쟁","2026년에는 연수 정원 증원과 추가접수 공지가 여러 번 올라왔습니다. 등록일에 바로 신청하세요.",["공단 공지사항"]],["출석·지각 엄격","출석·지각·이석이 엄격히 관리되며, 공지를 몰라 생긴 감점은 본인 책임입니다.",["경상국립대 연수원"]],["보고서 표절검사","체육 지도 보고서는 표절검사를 하므로 예시를 그대로 옮기면 안 됩니다.",["경상국립대 연수원"]],["수료 여부 확인","연수 종료 후 2주 안에 홈페이지에서 '수료' 여부를 확인하세요.",["경상국립대 연수원"]]]},
+ {id:"s5",ic:"🏆",lv:"Final",nm:"자격증 획득",mission:"최종 합격자 발표 후 자격증이 발급됩니다.",clear:["모든 스테이지 클리어"],
+  stats:[["발표","12월 초"],["총 비용","약 270,000원"]],
+  traps:[["다른 종목 추가 취득","이미 2급 생활스포츠지도사가 있으면 다른 종목은 실기·구술 + 스포츠윤리교육 3시간만으로 취득할 수 있습니다.",["공단 자격 안내"]]]},
+];
+
+/* ---------- 일정 ---------- */
+RENDER.schedule=()=>{
+  const rows=[["시행계획 공고","연초 (필기 공고 3월 초)","1월 ~ 3월 초"],["필기 원서접수","04.02 (목) 하루","4월 초"],["필기시험","04.18 (토)","4월 중순 토요일"],["필기 합격 발표","05.08 (금)","5월 초"],["실기·구술 접수","05.18 ~ 05.21","5월 중순"],["실기·구술 검정","05.26 ~ 07.10","5월 말 ~ 7월 초"],["실기·구술 발표","07.15 (수)","7월 중순"],["연수 등록","07.27 ~ 07.28","7월 말"],["연수","08.01 ~ 10.18","8월 ~ 10월"],["최종 합격·자격증","12.04 (금)","12월 초"]];
+  $("#v-schedule").innerHTML=`<h2>📅 2027년 예정 일정</h2><p class="lead">${fmtDate(BUILD.schedAsOf)} 기준으로 2027년 시행계획은 아직 게시되지 않았습니다. 아래 2027년 일정은 <b>2026년 실제 일정을 바탕으로 한 예상</b>입니다.</p>
+  <div class="card"><div class="tl">${rows.map(r=>`<div class="it"><div class="when">${r[2]}</div><div><b>${r[0]}</b> <span class="pill">예상</span><div class="small muted">2026년 실제: ${r[1]}</div></div></div>`).join("")}</div></div>
+  <div class="card" style="margin-top:14px"><h3 style="margin-top:0">2027년 준비 포인트</h3><ul>
+  <li>2026년 필기 합격 후 실기·구술에서 떨어졌다면 2027년 필기는 1회 면제됩니다.</li>
+  <li>2026년 필기 접수는 하루뿐이었습니다. 공고가 나오면 바로 홈 화면의 D-day 날짜를 바꿔 두세요.</li>
+  <li>공단은 매년 1월 초 '달라지는 정책 안내'를 게시합니다(2026년은 01.02).</li>
+  <li>민간 교재 업체는 2027년 필기일을 4월 17일 또는 4월 24일로 예상하지만 공식 일정은 아닙니다.</li></ul>
+  <a class="btn soft" href="https://sqms.kspo.or.kr/info/schedPlan.kspo?QF_GRADE_CD=LSC2" target="_blank" rel="noopener">공단 연간일정 바로가기 ↗</a></div>`;
+};
+
+/* ---------- 오답노트 ---------- */
+RENDER.notes=()=>{
+  const ids=Object.keys(notes).filter(id=>BYID[id]).sort((a,b)=>notes[b].n-notes[a].n);
+  const by={};ids.forEach(id=>{const s=BYID[id].s;(by[s]=by[s]||[]).push(id)});
+  $("#v-notes").innerHTML=`<h2>📌 오답노트</h2><p class="lead">틀린 필기 문제가 자동으로 모입니다. 다시 풀어서 맞히면 목록에서 빠집니다.</p>
+  ${ids.length?`<div class="btns" style="margin-bottom:14px"><button class="btn" id="nStart">▶ 오답 ${Math.min(ids.length,50)}문항 다시 풀기</button><button class="btn danger" id="nClear">전체 비우기</button></div>
+  ${Object.entries(by).map(([s,l])=>`<h3>${STUDY[s].icon} ${s} <span class="tag">${l.length}</span></h3>${l.map(id=>{const it=BYID[id];return `<div class="ritem"><div class="qmeta"><span class="tag bad">${notes[id].n}회 틀림</span></div><div class="rq">${esc(it.q)}</div><div class="btns" style="margin-top:8px"><button class="btn sm ghost" data-nx="${esc(id)}">💡 정답·해설</button><button class="btn sm ghost" data-nd="${esc(id)}">삭제</button></div><div class="explain hidden" data-nb="${esc(id)}"><b class="pass">정답: ${esc(it.opts[0])}</b><br>${esc(it.exp)}${metaLine(id)}</div></div>`}).join("")}`).join("")}`
+  :`<div class="card empty"><div class="e">📭</div>오답노트가 비어 있습니다.<br><button class="btn soft" style="margin-top:12px" data-go="written" data-opt='{"tab":"practice"}'>과목별 연습 하러 가기</button></div>`}`;
+  $$("[data-nx]").forEach(b=>b.onclick=()=>{const e=$(`[data-nb="${CSS.escape(b.dataset.nx)}"]`);e.classList.toggle("hidden")});
+  $$("[data-nd]").forEach(b=>b.onclick=()=>{delete notes[b.dataset.nd];saveAll();RENDER.notes();toast("오답노트에서 뺐습니다")});
+  if($("#nStart"))$("#nStart").onclick=()=>{startNotes()};
+  if($("#nClear"))$("#nClear").onclick=async()=>{if(await modal({title:"오답노트를 비울까요?",body:`${ids.length}문항이 모두 삭제되며 되돌릴 수 없습니다.`,ok:"비우기",danger:true})){notes={};saveAll();RENDER.notes()}};
+};
+
+/* ---------- 출처 ---------- */
+RENDER.sources=()=>{
+  const L=(t,u)=>`<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`;
+  $("#v-sources").innerHTML=`<h2>📚 출처·이용 안내</h2><p><span class="updated">🔄 최종 업데이트 ${fmtDate(BUILD.updated)}${BUILD.commit?" · "+esc(BUILD.commit):""}</span></p><p class="lead"><b>비공식 학습 사이트</b>이며 국민체육진흥공단·대한체육회와 관계가 없습니다. 후기는 개인 경험이고 연도마다 기준이 바뀔 수 있습니다. 응시 전 해당 연도 시행계획 공고와 대한체육회 실기·구술 평가 기준을 꼭 확인하세요.</p>
+  <div class="grid g2">
+  <div class="card"><h3 style="margin-top:0">시험 제도·일정</h3><ul class="small">${L("국민체육진흥공단 – 2급 생활스포츠지도사 연간일정","https://sqms.kspo.or.kr/info/schedPlan.kspo?QF_GRADE_CD=LSC2")}${L("자격 안내(응시자격·합격기준·연수)","https://sqms.kspo.or.kr/info/licenseInfoLsc2.kspo")}${L("응시수수료 안내","https://sqms.kspo.or.kr/info/commisionInfo.kspo")}${L("공지사항(연수 정원 증원·추가접수)","https://sqms.kspo.or.kr/info/noticeList.kspo")}</ul></div>
+  <div class="card"><h3 style="margin-top:0">필기 문항·학습 자료</h3><ul class="small"><li>2019년 2급 생활스포츠지도사 필기시험 A형 (2019.05.11 시행, 국민체육진흥공단 체육지도자자격검정원)</li></ul><p class="small muted">기출 원문을 옮기지 않고 출제 개념을 바탕으로 문장과 사례를 새로 썼습니다. 기출에 없는 문항과 핵심 요약은 생활스포츠지도사 필기 과목의 일반 이론을 바탕으로 정리했습니다.</p></div>
+  <div class="card"><h3 style="margin-top:0">구술 문항</h3><ul class="small">${L("2024 수영 실기·구술 합격 후기 (alterant.kr)","http://www.alterant.kr/CommunitySportsInstructor/")}${L("생활체육 스포츠지도사 2급 수영 구술 자료 (wonder1976, 2018)","http://wonder1976.blogspot.com/2018/09/2.html")}${L("2급 수영 구술 시험자료 미리보기 (해피캠퍼스)","https://www.happycampus.com/exam-doc/26425718/")}</ul><p class="small muted">규정 문항은 World Aquatics 경영 규칙, 응급처치는 한국 심폐소생술 가이드라인 기준으로 보완했습니다. 각 문항의 출처는 해설에 표시됩니다.</p></div>
+  <div class="card"><h3 style="margin-top:0">후기·주의사항</h3><ul class="small">${L("2급 생활스포츠지도사 수영 취득 후기 (클리앙, 2019)","https://www.clien.net/service/board/cm_swim/13950251")}${L("실기 시험 훈련 일지 (뉴두잉스윔, 2023)","https://newdoingswim.stibee.com/p/52")}${L("필기 합격률·과목 선택 안내 (glasswallet)","https://glasswallet.com/blog/sports-instructor-level2-guide")}${L("연수과정 및 관리 요약 (경상국립대 연수원)","https://sportscomplex.gnu.ac.kr/uploads/board/files/2024-08-01/연수과정 및 관리 요약 (1)(1).pdf")}</ul></div>
+  </div>
+  <div class="card" style="margin-top:14px" id="policy"><h3 style="margin-top:0">🛡️ 문항 저작권 원칙과 신고</h3>
+  <ul class="small policy">
+   <li><b>모든 문항은 직접 새로 쓴 연습 문제입니다.</b> 기출 문제나 교재·유료 자료의 문장을 그대로 옮기지 않고, 출제 개념만 참고해 문장과 사례를 새로 작성합니다.</li>
+   <li><b>새 문항은 올리기 전에 자동 검사를 거칩니다.</b> 기출 원문과 연속 28자 이상 같거나 절반 이상 겹치는 문장, 유료 자료·저작권 표시 문구, 출처 표기가 없는 문항은 사이트에 올라가지 않습니다.</li>
+   <li>공식 자료를 그대로 쓰는 경우는 이용 허락(예: 공공누리)이 확인된 경우에만, 출처와 함께 표시합니다.</li>
+   <li><b>권리 침해나 오류를 발견하면 알려 주세요.</b> 확인되는 즉시 해당 문항을 내리거나 고칩니다. 각 해설의 '🚩 신고' 또는 아래 버튼을 이용하세요 (GitHub 계정 필요).</li>
+  </ul>
+  <div class="btns"><a class="btn soft sm" href="${BUILD.repo}/issues/new?template=copyright.yml" target="_blank" rel="noopener">🛡️ 저작권 침해 신고</a><a class="btn ghost sm" href="${BUILD.repo}/issues/new?template=report.yml" target="_blank" rel="noopener">🚩 문항 오류 신고</a><a class="btn ghost sm" href="${BUILD.repo}/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">✍️ 문항 작성 원칙 보기</a></div></div>`;
+};
+
+/* ---------- 근거·신고 ---------- */
+function reportUrl(id,q){return BUILD.repo+"/issues/new?template=report.yml&title="+encodeURIComponent("[문항 신고] "+id)+"&qid="+encodeURIComponent(id)+"&question="+encodeURIComponent(String(q||"").slice(0,120))}
+function metaLine(id){const m=WMETA[id]||{};return '<div class="meta-line"><span class="src">근거: '+esc(m.basis||"자체 작성")+'</span><a class="report" href="'+reportUrl(id,(BYID[id]||{}).q)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">🚩 오류·저작권 신고</a></div>'}
+function fmtDate(d){const m=String(d||"").match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?m[1]+"."+m[2]+"."+m[3]:"-"}
+
+/* ---------- 내 데이터·백업 ---------- */
+const DAY=864e5;
+function counts(){return{log:store.get("swimlog",[]).length,notes:Object.keys(notes).length,hist:hist.length,studied:Object.values(studied).filter(Boolean).length}}
+function backupState(){const c=counts(),total=c.log+c.notes+c.hist+c.studied;const lb=store.get("lastBackup",0),lc=store.get("lastChange",0);
+  if(!total)return"none";if(!lb)return"due";if(lc<=lb)return"ok";return Date.now()-lb>7*DAY?"due":"changed"}
+function ago(t){if(!t)return"아직 없음";const d=Math.floor((Date.now()-t)/DAY);return d<=0?"오늘":d===1?"어제":d+"일 전"}
+function backupText(){const st=backupState(),lb=store.get("lastBackup",0);return st==="none"?"기록이 생기면 백업할 수 있어요":st==="ok"?"✅ 백업 완료 · "+ago(lb):st==="changed"?"🟠 백업 후 새 기록이 있어요":"🔴 백업이 필요해요 · 마지막 "+ago(lb)}
+window.__updDot=()=>{const d=$("#dataDot");if(d)d.className="dot "+backupState();const t=$("#homeBackupTxt");if(t)t.textContent=backupText()};
+function backupJSON(){return JSON.stringify({app:"swim-quest",v:2,exportedAt:new Date().toISOString(),swimlog:store.get("swimlog",[]),notes,hist,stats,studied,questDone:store.get("questDone",{}),checklist:store.get("checklist",{}),pace:store.get("pace",null),dday:store.get("dday",null)},null,1)}
+function backupName(){const d=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);return "수영퀘스트_백업_"+d+".json"}
+function markBackedUp(){store.set("lastBackup",Date.now());window.__updDot();hideNudge()}
+function saveBackup(){const blob=new Blob([backupJSON()],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=backupName();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500);markBackedUp();toast("백업 파일을 저장했습니다 · 다운로드 폴더를 확인하세요")}
+async function shareBackup(){try{const file=new File([backupJSON()],backupName(),{type:"application/json"});await navigator.share({files:[file],title:"수영 지도사 퀘스트 백업",text:"수영 지도사 퀘스트 학습·훈련 기록 백업 파일"});markBackedUp();toast("백업 파일을 보냈습니다")}catch(e){if(e&&e.name!=="AbortError")toast("공유할 수 없어 파일로 저장합니다"),saveBackup()}}
+const canShareFiles=()=>{try{return !!(navigator.canShare&&navigator.canShare({files:[new File(["{}"],"t.json",{type:"application/json"})]}))}catch(e){return false}};
+async function importBackup(file){try{const j=JSON.parse(await file.text());if(j.app!=="swim-quest"||!Array.isArray(j.swimlog))throw 0;
+  if(!await modal({title:"백업을 불러올까요?",body:"훈련 기록 "+j.swimlog.length+"건과 학습 기록을 지금 기록에 합칩니다. 지금 있는 기록은 지워지지 않습니다.",ok:"불러오기"}))return;
+  const L=store.get("swimlog",[]),ids=new Set(L.map(x=>x.id));j.swimlog.forEach(x=>{if(x&&x.id&&!ids.has(String(x.id))&&/^\d{4}-\d\d-\d\d$/.test(x.d))L.push({id:String(x.id).slice(0,20),d:x.d,m:Math.max(0,Math.min(20000,+x.m||0)),im:typeof x.im==="number"&&x.im>0&&x.im<600?x.im:null,src:String(x.src||"").slice(0,20),memo:String(x.memo||"").slice(0,200)})});store.set("swimlog",L);
+  // 불러온 값은 형식을 검사하고 허용된 값만 받는다 (화면에 그대로 그려지는 값이 있으므로)
+  if(j.notes&&typeof j.notes==="object")Object.keys(j.notes).forEach(k=>{if(Object.prototype.hasOwnProperty.call(BYID,k))notes[k]={n:Math.max(1,Math.min(999,parseInt(j.notes[k]&&j.notes[k].n)||1)),t:Date.now()}});
+  if(Array.isArray(j.hist)){const ok=j.hist.filter(h=>h&&typeof h==="object").slice(0,30).map(h=>({t:Number(h.t)||Date.now(),kind:h.kind==="구술"?"구술":"필기",mode:["mock","practice","notes"].includes(h.mode)?h.mode:"practice",title:String(h.title||"").slice(0,40),score:Math.max(0,Math.min(100,Number(h.score)||0)),pass:h.pass===true?true:h.pass===false?false:null}));const have=new Set(hist.map(h=>h.t+"|"+h.title));hist=ok.filter(h=>!have.has(h.t+"|"+h.title)).concat(hist).sort((a,b)=>b.t-a.t).slice(0,30)}
+  if(j.stats&&typeof j.stats==="object")SUBJ.forEach(s=>{const v=j.stats[s];if(v&&typeof v==="object"){const c=Math.max(0,parseInt(v.c)||0),n=Math.max(0,parseInt(v.n)||0);if(n>=c&&n>((stats[s]||{}).n||0)){stats[s]={c,n}}}});
+  if(j.studied&&typeof j.studied==="object"){const allow=new Set([...SUBJ,...OCATS.map(c=>"구술-"+c),"실기"]);Object.keys(j.studied).forEach(k=>{if(allow.has(k))studied[k]=j.studied[k]===true})}
+  if(j.questDone&&typeof j.questDone==="object"){const q=store.get("questDone",{});["s0","s1","s2","s3","s4","s5"].forEach(k=>{if(j.questDone[k]===true)q[k]=true});store.set("questDone",q)}
+  if(j.checklist&&typeof j.checklist==="object"){const c=store.get("checklist",{});Object.keys(j.checklist).forEach(k=>{if(/^\d$/.test(k)&&j.checklist[k]===true)c[k]=true});store.set("checklist",c)}
+  saveAll();store.set("lastBackup",Date.now());window.__updDot();toast("백업을 불러왔습니다");closeSheet();show(cur)}catch(err){toast("올바른 백업 파일이 아닙니다")}}
+let persisted=null;
+async function openData(){
+  if(navigator.storage&&navigator.storage.persisted){try{persisted=await navigator.storage.persisted()}catch(e){}}
+  const c=counts(),st=backupState(),lb=store.get("lastBackup",0);
+  const msg={none:["🌱","아직 저장된 기록이 없어요","문제를 풀거나 훈련 일지를 쓰면 이곳에서 백업할 수 있어요."],ok:["✅","백업이 최신 상태예요","마지막 백업: "+ago(lb)],changed:["🟠","백업 후 새 기록이 생겼어요","마지막 백업: "+ago(lb)+" · 지금 백업하면 최신으로 맞춰져요"],due:["🔴","백업을 권해요","기록이 이 브라우저에만 있어요. 브라우저 데이터를 지우면 사라집니다."]}[st];
+  const bd=$("#backdrop"),m=$("#modal");m.classList.add("sheet");
+  m.innerHTML='<div class="sheet-head"><span class="big">💾</span><div><h3 style="margin:0">내 데이터</h3><div class="small muted">로그인 없이 이 기기의 브라우저에 저장돼요. 서버로 보내지 않습니다.</div></div></div>'+
+   '<div class="status-card '+st+'"><span style="font-size:24px">'+msg[0]+'</span><div><b>'+msg[1]+'</b><span>'+esc(msg[2])+'</span></div></div>'+
+   '<div class="count-grid"><div><b>'+c.log+'</b>훈련 일지</div><div><b>'+c.notes+'</b>오답노트</div><div><b>'+c.hist+'</b>시험 기록</div><div><b>'+c.studied+'</b>학습 완료</div></div>'+
+   '<div class="stack"><button class="btn" id="dSave" '+(st==="none"?"disabled":"")+'>⬇ 백업 파일 저장</button>'+
+   (canShareFiles()?'<button class="btn soft" id="dShare" '+(st==="none"?"disabled":"")+'>📤 카카오톡·드라이브로 보내기</button>':'')+
+   '<label class="btn ghost" style="cursor:pointer">⬆ 백업 불러오기 (다른 기기 기록 합치기)<input type="file" accept=".json,application/json" id="dImport" hidden></label></div>'+
+   '<p class="small muted" style="margin:14px 0 0">💡 백업 파일을 클라우드 드라이브나 메신저 \'나에게 보내기\'에 올려 두면 휴대폰을 바꿔도 이어서 쓸 수 있어요.'+(persisted===false&&navigator.storage&&navigator.storage.persist?' <button class="btn sm ghost" id="dPersist" style="margin-top:6px">이 브라우저에 기록을 오래 보관하도록 요청</button>':persisted?' <span class="tag ok">오래 보관 설정됨</span>':'')+'</p>'+
+   '<div class="btns"><button class="btn ghost" id="dClose">닫기</button></div>';
+  bd.classList.add("on");
+  const kd=e=>{if(e.key==="Escape")closeSheet()};document.addEventListener("keydown",kd);closeSheet._kd=kd;
+  bd.onclick=e=>{if(e.target===bd)closeSheet()};
+  $("#dClose").onclick=closeSheet;if($("#dSave"))$("#dSave").onclick=()=>{saveBackup();closeSheet()};if($("#dShare"))$("#dShare").onclick=()=>{shareBackup();closeSheet()};
+  $("#dImport").onchange=e=>{const f=e.target.files[0];if(f)importBackup(f);e.target.value=""};
+  if($("#dPersist"))$("#dPersist").onclick=async()=>{try{const ok=await navigator.storage.persist();toast(ok?"오래 보관하도록 설정했어요":"브라우저가 요청을 받아들이지 않았어요");openData()}catch(e){}};
+  $("#dSave").focus();
+}
+function closeSheet(){$("#backdrop").classList.remove("on");$("#modal").classList.remove("sheet");if(closeSheet._kd)document.removeEventListener("keydown",closeSheet._kd)}
+document.addEventListener("click",e=>{if(e.target.closest("[data-open-data]")){e.preventDefault();openData()}});
+$("#dataBtn").onclick=openData;
+let nudgedThisVisit=false;
+function maybeNudge(){const st=backupState();if(nudgedThisVisit||(st!=="due"))return;if(store.get("nudgeSnooze",0)>Date.now())return;if($("#backdrop").classList.contains("on"))return;
+  nudgedThisVisit=true;const c=counts(),n=c.log+c.notes+c.hist;const el=$("#nudge");
+  el.innerHTML='<span class="ni">💾</span><div class="nt"><b>기록 '+n+'개가 이 브라우저에만 있어요</b>백업 파일로 저장해 두면 기기를 바꿔도 이어서 쓸 수 있어요.</div><div class="btns"><button class="btn ghost sm" id="nLater">나중에</button><button class="btn sm" id="nDo">백업하기</button></div>';
+  el.classList.add("on");$("#nDo").onclick=()=>{hideNudge();openData()};$("#nLater").onclick=()=>{store.set("nudgeSnooze",Date.now()+3*DAY);hideNudge();toast("3일 뒤에 다시 알려 드릴게요")}}
+function hideNudge(){$("#nudge").classList.remove("on")}
+window.__updDot();
+
+/* ---------- 시작 ---------- */
+window.addEventListener("beforeunload",e=>{if(EX&&!EX.done){e.preventDefault();e.returnValue=""}});
+show((location.hash||"#home").slice(1));
+})();
+</script>
+</body>
+</html>
