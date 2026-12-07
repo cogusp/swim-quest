@@ -1,0 +1,18 @@
+{
+ "name": "수영 지도사 퀘스트",
+ "short_name": "수영퀘스트",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f4f8fb",
+ "theme_color": "#0b74d1",
+ "lang": "ko",
+ "icons": [
+  {
+   "src": "icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any maskable"
+  }
+ ]
+}
