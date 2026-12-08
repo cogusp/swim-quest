@@ -44,7 +44,7 @@ const data = [
   `const STUDY=${js(S.study)};`,
   `const SWIM_STUDY=${js(S.swim)};`,
   `const NOTICES=${js(N)};`,
-  `const SCHEDULE=${js({ year: SCHED.year, targets: SCHED.targets })};`,
+  `const SCHEDULE=${js({ targets: SCHED.targets, pattern: SCHED.pattern, patternBasis: SCHED.patternBasis, history: SCHED.history })};`,
   `const BUILD=${js({ updated, commit, version: N[0].version, schedAsOf: "2026-12-07", repo: "https://github.com/cogusp/swim-quest", boardIssue: 1 })};`,
 ].join("\n");
 

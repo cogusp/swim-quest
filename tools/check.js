@@ -109,6 +109,17 @@ function check() {
     if (!t.label || !t.short) err(id, "label 과 short 가 필요합니다");
   });
   if (!keys.size) err("일정", "schedule.json 에 targets 가 하나 이상 있어야 합니다");
+  (SC.pattern || []).forEach((r, i) => { if (!r.step || !r.when) err(`일정 pattern #${i}`, "step 과 when 이 필요합니다"); });
+  let prevY = Infinity;
+  (SC.history || []).forEach(y => {
+    const id = `지난 일정 ${y.year}`;
+    if (!Number.isInteger(y.year) || y.year >= prevY) err(id, "year 는 정수이고 최신 연도가 맨 앞에 오도록 내림차순이어야 합니다");
+    prevY = y.year;
+    if (!y.source) err(id, "source(출처)가 필요합니다");
+    if (y.url && !/^https:\/\//.test(y.url)) err(id, "url 은 https:// 로 시작해야 합니다");
+    if (typeof y.official !== "boolean") err(id, "official 은 true(공식) 또는 false(참고) 여야 합니다");
+    if (!Array.isArray(y.rows) || !y.rows.length || y.rows.some(r => !r.step || !r.date)) err(id, "rows 는 step·date 를 가진 항목이 하나 이상 필요합니다");
+  });
 
   return { errors, warns };
 }
