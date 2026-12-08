@@ -29,6 +29,7 @@ const W = json("src/data/written.json");
 const O = json("src/data/oral.json");
 const S = json("src/data/study.json");
 const N = json("src/data/notices.json");
+const SCHED = json("src/data/schedule.json");
 
 // 템플릿이 쓰는 형태로 변환 (<, > 는 \u003c 로 바꿔 </script> 조기 종료를 막는다)
 const js = v => JSON.stringify(v).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/\u2028|\u2029/g, "");
@@ -43,6 +44,7 @@ const data = [
   `const STUDY=${js(S.study)};`,
   `const SWIM_STUDY=${js(S.swim)};`,
   `const NOTICES=${js(N)};`,
+  `const SCHEDULE=${js({ year: SCHED.year, targets: SCHED.targets })};`,
   `const BUILD=${js({ updated, commit, version: N[0].version, schedAsOf: "2026-12-07", repo: "https://github.com/cogusp/swim-quest", boardIssue: 1 })};`,
 ].join("\n");
 

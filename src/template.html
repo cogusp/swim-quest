@@ -87,7 +87,27 @@ main.wrap{padding-top:28px;padding-bottom:48px}
 .hero .k{opacity:.85;font-size:13.5px;font-weight:600}
 .hero .dday{font-size:52px;font-weight:900;letter-spacing:-.04em;line-height:1.05;margin:6px 0}
 .hero .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;position:relative;z-index:1}
-.hero input[type=date]{border:0;border-radius:10px;padding:6px 10px;font:inherit;background:rgba(255,255,255,.22);color:#fff;color-scheme:dark}
+.hero input[type=date]{border:1px solid rgba(255,255,255,.35);border-radius:12px;padding:7px 12px;font:inherit;font-weight:700;background:rgba(255,255,255,.18);color:#fff;color-scheme:dark;min-height:40px}
+.hero input[type=date]:focus-visible{outline:3px solid rgba(255,255,255,.7);outline-offset:2px}
+/* D-Day: 선택 칩(세그먼트) + 카운트 */
+.dd-label{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;opacity:.9;margin-bottom:10px;position:relative;z-index:1}
+.dd-chips{display:flex;gap:6px;flex-wrap:wrap;position:relative;z-index:1}
+.dd-chip{border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.14);color:#fff;border-radius:99px;padding:7px 14px;font-weight:700;font-size:13.5px;cursor:pointer;min-height:36px;transition:background .15s,color .15s,transform .1s}
+.dd-chip:hover{background:rgba(255,255,255,.26)}
+.dd-chip:active{transform:scale(.97)}
+.dd-chip[aria-checked="true"]{background:#fff;color:var(--brand);border-color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.dd-chip:focus-visible{outline:3px solid rgba(255,255,255,.8);outline-offset:2px}
+.dd-count{display:flex;align-items:baseline;gap:10px;margin:14px 0 4px;position:relative;z-index:1}
+.dd-count .dday{margin:0;font-variant-numeric:tabular-nums}
+.dd-count .unit{font-size:15px;font-weight:700;opacity:.9}
+.dd-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;font-weight:600;position:relative;z-index:1}
+.dd-pill{font-size:11.5px;font-weight:800;border-radius:99px;padding:2px 9px;letter-spacing:.02em}
+.dd-pill.est{background:rgba(255,255,255,.22);color:#fff;border:1px dashed rgba(255,255,255,.6)}
+.dd-pill.fix{background:#fff;color:var(--ok)}
+.dd-pill.past{background:rgba(0,0,0,.18);color:#fff}
+.dd-note{font-size:12.5px;opacity:.85;margin:8px 0 0;position:relative;z-index:1}
+.dd-custom{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;position:relative;z-index:1}
+.dd-custom label{font-size:13px;font-weight:700}
 .tile{display:flex;flex-direction:column;gap:6px;text-align:left;cursor:pointer;transition:transform .15s,border-color .15s}
 .tile:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--brand) 40%,var(--line))}
 .tile .ti{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:var(--brand-soft)}
@@ -414,21 +434,58 @@ async function go(v,opts){
 document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){e.preventDefault();go(b.dataset.go,b.dataset.opt?JSON.parse(b.dataset.opt):undefined)}});
 $("#examFlag").onclick=()=>show("written");
 
+/* ---------- D-Day ----------
+   목표 일정은 운영자가 src/data/schedule.json 에서 관리하고(모든 이용자 공통),
+   이용자는 칩으로 목표를 고르기만 한다. '직접 설정'일 때만 날짜를 입력한다(이 브라우저에만 저장). */
+const WEEK="일월화수목금토";
+const todayISO=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const daysTo=iso=>Math.round((new Date(iso+"T00:00:00")-new Date(todayISO()+"T00:00:00"))/864e5);
+function ddayTargets(){return SCHEDULE.targets.concat([{key:"custom",label:"직접 정한 목표일",short:"직접 설정",date:store.get("ddayCustom",""),status:"custom"}])}
+function ddayKey(){
+  let k=store.get("ddayKey",null);
+  if(!k){ // 처음 방문: 아직 지나지 않은 가장 가까운 일정을 자동 선택 (이전 버전의 직접 입력 기록은 이어받기)
+    const old=store.get("dday",null),oldLbl=store.get("ddayLabel","");
+    if(old&&/직접/.test(oldLbl)){store.set("ddayCustom",old);k="custom"}
+    else{const next=SCHEDULE.targets.filter(t=>daysTo(t.date)>=0).sort((a,b)=>a.date.localeCompare(b.date))[0];k=(next||SCHEDULE.targets[SCHEDULE.targets.length-1]).key}
+  }
+  return ddayTargets().some(t=>t.key===k)?k:SCHEDULE.targets[0].key;
+}
+let ddShown=null;
+function drawDday(animate){
+  const box=$("#ddayBox");if(!box)return;
+  const key=ddayKey(),T=ddayTargets(),t=T.find(x=>x.key===key);
+  const has=/^\d{4}-\d{2}-\d{2}$/.test(t.date||"");const n=has?daysTo(t.date):null;
+  const dLabel=n==null?"D-?":n>0?"D-"+n:n===0?"D-DAY":"D+"+(-n);
+  const dObj=has?new Date(t.date+"T00:00:00"):null;
+  const pill=t.status==="확정"?'<span class="dd-pill fix">확정</span>':t.status==="예상"?'<span class="dd-pill est" title="공식 공고 전 예상일입니다">예상</span>':"";
+  box.innerHTML='<div class="dd-label">🎯 D-DAY <span style="opacity:.75;font-weight:600">· 무엇까지 남았는지 골라 보세요</span></div>'+
+   '<div class="dd-chips" role="radiogroup" aria-label="D-Day 목표">'+T.map(x=>'<button type="button" class="dd-chip" role="radio" aria-checked="'+(x.key===key)+'" data-dd="'+x.key+'" tabindex="'+(x.key===key?0:-1)+'">'+esc(x.short)+'</button>').join("")+'</div>'+
+   '<div class="dd-count" aria-live="polite"><span class="dday" id="ddNum">'+dLabel+'</span>'+(n!=null&&n>0?'<span class="unit">'+n+'일 남음</span>':'')+'</div>'+
+   '<div class="dd-meta">'+(has?'<span>'+esc(key==="custom"?"내 목표일":(SCHEDULE.year+" "+t.label))+' · '+t.date.replace(/-/g,".")+' ('+WEEK[dObj.getDay()]+')</span>'+(n<0?'<span class="dd-pill past">지난 일정</span>':pill):'<span>목표일을 아래에서 선택하세요</span>')+'</div>'+
+   (key==="custom"?'<div class="dd-custom"><label for="ddCustomIn">목표일</label><input type="date" id="ddCustomIn" value="'+esc(t.date||"")+'"><span class="small" style="opacity:.85">이 기기에만 저장돼요</span></div>'
+     :'<p class="dd-note">'+(t.status==="예상"?"공식 공고 전 예상일이에요. 공고가 나오면 자동으로 바뀝니다.":"국민체육진흥공단 공고 기준 날짜입니다.")+(t.note?" ("+esc(t.note)+")":"")+'</p>');
+  $$("#ddayBox [data-dd]").forEach(b=>b.onclick=()=>{store.set("ddayKey",b.dataset.dd);drawDday(true);const nb=$('#ddayBox [data-dd="'+b.dataset.dd+'"]');if(nb)nb.focus();if(b.dataset.dd==="custom"&&!store.get("ddayCustom","")){const i=$("#ddCustomIn");if(i){i.focus();try{i.showPicker&&i.showPicker()}catch(e){}}}});
+  // 방향키로 칩 이동 (라디오 그룹 표준 동작)
+  $("#ddayBox .dd-chips").onkeydown=e=>{if(!/Arrow(Left|Right|Up|Down)/.test(e.key))return;e.preventDefault();const ks=T.map(x=>x.key);let i=ks.indexOf(key)+(/Right|Down/.test(e.key)?1:-1);i=(i+ks.length)%ks.length;store.set("ddayKey",ks[i]);drawDday(true);$('#ddayBox [data-dd="'+ks[i]+'"]').focus()};
+  const ci=$("#ddCustomIn");if(ci)ci.onchange=e=>{if(/^\d{4}-\d{2}-\d{2}$/.test(e.target.value)){store.set("ddayCustom",e.target.value);drawDday(true)}};
+  // 숫자 카운트 애니메이션 (움직임 줄이기 설정이면 생략)
+  if(animate&&n!=null&&ddShown!=null&&ddShown!==n&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+    const from=ddShown,to=n,t0=performance.now(),el=$("#ddNum");
+    const step=now=>{const p=Math.min(1,(now-t0)/450),e=1-Math.pow(1-p,3),v=Math.round(from+(to-from)*e);if(el.isConnected)el.textContent=v>0?"D-"+v:v===0?"D-DAY":"D+"+(-v);if(p<1)requestAnimationFrame(step);else if(el.isConnected)el.textContent=dLabel};
+    requestAnimationFrame(step);
+  }
+  ddShown=n;
+}
+
 /* ---------- 홈 ---------- */
 RENDER.home=()=>{
-  const dday=store.get("dday","2027-04-17"), dlabel=store.get("ddayLabel","2027 필기시험 (예상)");
-  const diff=Math.ceil((new Date(dday+"T00:00:00")-new Date(new Date().toDateString()))/864e5);
   const qDone=store.get("questDone",{});const qn=["s1","s2","s3","s4","s5"].filter(k=>qDone[k]).length;
   const nn=Object.keys(notes).length;
   const best=hist.filter(h=>h.kind==="필기"&&h.mode==="mock").reduce((m,h)=>Math.max(m,h.score),0);
   $("#v-home").innerHTML=`
   <div class="bento">
     <div class="card hero span2 row2">
-      <div class="row"><span class="k">🎯 D-DAY · ${esc(dlabel)}</span></div>
-      <div class="dday">${isNaN(diff)?"-":diff>0?"D-"+diff:diff===0?"D-DAY":"D+"+(-diff)}</div>
-      <div class="row"><input type="date" id="ddayIn" value="${dday}" aria-label="목표 날짜"><select id="ddayLbl" class="btn sm soft" style="background:rgba(255,255,255,.22);color:#fff" aria-label="목표 종류">
-        ${["2027 필기시험 (예상)","2027 필기 원서접수 (예상)","2027 실기·구술 (예상)","직접 정한 목표일"].map(x=>`<option ${x===dlabel?"selected":""} style="color:#000">${x}</option>`).join("")}</select></div>
-      <p class="small" style="opacity:.85;position:relative;z-index:1;margin:12px 0 0">2027년 공식 일정은 아직 공고 전입니다. 공고가 나오면 날짜를 바꿔 주세요.</p>
+      <div id="ddayBox"></div>
       <div class="row" style="margin-top:16px">${ring(qn/5*100,qn+"/5")}<div><b style="font-size:17px">퀘스트 진행도</b><div style="opacity:.85" class="small">필기 · 실기 · 구술 · 연수 · 자격증</div><button class="btn sm" style="background:rgba(255,255,255,.22);margin-top:8px" data-go="quest">퀘스트 맵 보기 →</button></div></div>
     </div>
     <button class="card tile" data-go="study"><span class="ti">📖</span><b>학습하기</b><span>과목별 핵심 요약과 개념 카드</span></button>
@@ -449,8 +506,7 @@ RENDER.home=()=>{
     <div class="card span4"><b>더 보기</b><div class="chips" style="margin-top:10px"><button class="chip" data-go="quest">🗺️ 퀘스트 맵</button><button class="chip" data-go="schedule">📅 2027 일정</button><button class="chip" data-go="notes">📌 오답노트</button><button class="chip" data-go="sources">📚 출처</button><button class="chip" data-go="notice">📢 공지사항${store.get("seenVersion","")!==BUILD.version?'<span class="newdot">NEW</span>':""}</button><button class="chip" data-go="board">💬 의견 게시판</button></div></div>
   </div>
   <footer><p style="margin:0 0 8px">이 사이트는 개인이 만든 <b>비공식 학습 자료</b>로, 국민체육진흥공단·대한체육회와 관계가 없습니다. 내용이 정확하지 않거나 바뀌었을 수 있으니 시험 일정·기준은 반드시 <a href="https://sqms.kspo.or.kr" target="_blank" rel="noopener">공식 공고</a>로 확인하세요. 필기 문항은 기출 원문이 아니라 출제 개념을 바탕으로 새로 작성한 연습 문제입니다.</p><button class="updated" data-go="notice" style="border:0;cursor:pointer">🔄 v${esc(BUILD.version)} · 최종 업데이트 ${fmtDate(BUILD.updated)}</button> 기록은 이 브라우저에만 저장되며 서버로 전송되지 않습니다. <button class="btn sm ghost" id="resetAll" style="margin-left:6px">내 기록 초기화</button></footer>`;
-  $("#ddayIn").onchange=e=>{store.set("dday",e.target.value);RENDER.home()};
-  $("#ddayLbl").onchange=e=>{store.set("ddayLabel",e.target.value);RENDER.home()};
+  drawDday(false);
   $("#resetAll").onclick=async()=>{if(await modal({title:"내 기록을 모두 지울까요?",body:"오답노트, 점수 기록, 정답률, 학습 완료 표시, 퀘스트 진행도, 훈련 일지가 모두 삭제되며 되돌릴 수 없습니다. 필요하면 실기 화면에서 먼저 백업을 저장하세요.",ok:"모두 지우기",danger:true})){store.set("swimlog",[]);["notes","hist","stats","studied","questDone","checklist"].forEach(k=>store.set(k,k==="hist"?[]:{}));notes={};hist=[];stats={};studied={};RENDER.home();toast("기록을 초기화했습니다")}};
 };
 

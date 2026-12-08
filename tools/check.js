@@ -97,6 +97,19 @@ function check() {
     });
   }
 
+  // D-Day 일정: key 중복, 날짜 형식, 상태 값
+  const SC = read("src/data/schedule.json");
+  const keys = new Set();
+  (SC.targets || []).forEach(t => {
+    const id = `일정 ${t.key || "?"}`;
+    if (!/^[a-z]+$/.test(t.key || "") || t.key === "custom") err(id, "key 는 영문 소문자이고 custom 이 아니어야 합니다");
+    if (keys.has(t.key)) err(id, "key 가 중복됩니다"); keys.add(t.key);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(t.date || "") || isNaN(new Date(t.date))) err(id, "date 는 YYYY-MM-DD 형식이어야 합니다");
+    if (!["예상", "확정"].includes(t.status)) err(id, "status 는 예상 또는 확정 이어야 합니다");
+    if (!t.label || !t.short) err(id, "label 과 short 가 필요합니다");
+  });
+  if (!keys.size) err("일정", "schedule.json 에 targets 가 하나 이상 있어야 합니다");
+
   return { errors, warns };
 }
 

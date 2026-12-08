@@ -20,6 +20,8 @@ src/template.html        화면 (HTML·CSS·JS)
 src/data/written.json    필기 문항 (과목별 20문항)
 src/data/oral.json       구술 질문
 src/data/study.json      학습 요약·실기 자료
+src/data/schedule.json   홈 D-Day 목표 일정 (공고 나오면 날짜 수정 + status "확정")
+src/data/notices.json    공지사항·버전 (맨 앞이 최신)
 public/                  아이콘, 앱 설정
 tools/check.js           문항 검사기 (형식·출처·기출 유사도·금지 표현)
 tools/build.js           검사 후 dist/index.html 생성
