@@ -70,6 +70,7 @@ h2{font-size:24px;margin:4px 0 4px} h3{font-size:17px;margin:20px 0 8px}
 
 main.wrap{padding-top:28px;padding-bottom:48px}
 @media(max-width:640px){main.wrap{padding-top:20px}}
+main.wrap{padding-bottom:88px} /* 오른쪽 아래 가이드 버튼이 마지막 내용을 가리지 않도록 */
 .view{display:none;animation:fade .25s ease}
 .view.on{display:block}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -379,6 +380,29 @@ details.opts[open] summary{border-bottom:1px solid var(--line);margin-bottom:12p
 .menu span.ms{font-size:13px;color:var(--muted)}
 .menu .carrow{margin-left:auto;color:var(--muted);font-size:22px}
 /* 일정 */
+/* 가이드 버튼 */
+.guide-fab{position:fixed;right:24px;bottom:24px;z-index:50;display:inline-flex;align-items:center;gap:8px;border:0;border-radius:99px;padding:10px 16px 10px 10px;background:var(--ink);color:var(--bg);font-weight:800;font-size:14.5px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .15s}
+.guide-fab:hover{transform:translateY(-2px)}
+.guide-fab .gi{width:28px;height:28px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:16px}
+.guide-fab.new .gi{animation:pulse2 1.8s ease-in-out infinite}
+@keyframes pulse2{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--brand) 60%,transparent)}50%{box-shadow:0 0 0 8px transparent}}
+.guide-hint{position:fixed;right:24px;bottom:78px;z-index:50;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:13.5px;box-shadow:var(--shadow);opacity:0;transform:translateY(8px);pointer-events:none;transition:.3s;max-width:calc(100vw - 32px)}
+.guide-hint.on{opacity:1;transform:none}
+@media(max-width:899px){.guide-fab{right:14px;bottom:calc(84px + env(safe-area-inset-bottom));padding:8px 13px 8px 8px;font-size:13.5px}.guide-fab .gi{width:26px;height:26px}.guide-hint{right:14px;bottom:calc(134px + env(safe-area-inset-bottom))}}
+.guide-fab.hidden,.nudge.on~.guide-fab{display:none}
+/* 화면 안내 (코치마크) */
+.tour-block{position:fixed;inset:0;z-index:80;display:none}
+.tour-hole{position:fixed;z-index:81;border-radius:14px;box-shadow:0 0 0 9999px rgba(4,12,20,.6),0 0 0 3px var(--accent);pointer-events:none;display:none;transition:top .25s,left .25s,width .25s,height .25s}
+.tour-pop{position:fixed;z-index:82;width:min(340px,calc(100vw - 24px));background:var(--surface);color:var(--ink);border-radius:16px;padding:16px 16px 12px;box-shadow:0 18px 50px rgba(0,0,0,.35);display:none;transition:top .25s,left .25s}
+.tour-pop .tp-top{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.tour-pop .tp-text{font-size:14.5px;line-height:1.6;margin:0 0 12px}
+.tour-pop .tp-text b{color:var(--brand)}
+.tour-pop .tp-btns{display:flex;align-items:center;gap:6px}
+.tour-pop .tp-btns .sp{flex:1}
+.tour-pop .tp-dots{display:flex;gap:4px;margin:0 0 10px}
+.tour-pop .tp-dots i{width:6px;height:6px;border-radius:50%;background:var(--line)}
+.tour-pop .tp-dots i.on{background:var(--brand);width:16px;border-radius:3px}
+body.touring{overflow:hidden}
 .yearseg{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
 /* 모바일 홈: 바로가기 카드 2열 */
 @media(max-width:719px){
@@ -449,6 +473,10 @@ details.opts[open] summary{border-bottom:1px solid var(--line);margin-bottom:12p
 <nav class="bottomnav" id="bottomnav" aria-label="하단 메뉴"></nav>
 <div class="backdrop" id="backdrop"><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
 <div class="nudge" id="nudge" role="region" aria-label="백업 알림"></div>
+<button class="guide-fab" id="guideFab" aria-label="사용법 가이드 보기"><span class="gi" aria-hidden="true">?</span><span class="gt">가이드</span></button>
+<div class="guide-hint" id="guideHint" role="status">처음이세요? <b>사용법</b>을 짧게 알려 드릴게요 👉</div>
+<div class="tour-block" id="tourBlock"></div><div class="tour-hole" id="tourHole"></div>
+<div class="tour-pop" id="tourPop" role="dialog" aria-modal="true" aria-labelledby="tourText"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -511,7 +539,7 @@ function show(parts){
   const navKey=NAVOF[v]||v;
   $$("[data-nav]").forEach(b=>{const on=b.dataset.nav===navKey;b.classList.toggle("on",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
   document.title=(TITLES[v]?TITLES[v]+" · ":"")+"수영 지도사 퀘스트";
-  RENDER[v](params);scrollTo({top:0});
+  RENDER[v](params);scrollTo({top:0});if(window.__afterShow)window.__afterShow(v);
 }
 function go(path){
   path=String(path||"home");
@@ -1197,6 +1225,68 @@ RENDER.board=async(o)=>{
     $("#bList").innerHTML='<div class="empty"><div class="e">⚠️</div>'+(e.code==="rate"?"잠시 후 다시 시도해 주세요. (GitHub 조회 횟수 제한: 1시간에 60번)":"의견을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.")+'<br><a class="btn soft sm" style="margin-top:12px" href="'+BOARD_URL+'" target="_blank" rel="noopener">GitHub에서 바로 보기 ↗</a></div>';
   }
 };
+
+/* ---------- 가이드(화면 안내) ---------- */
+const isMobile=()=>matchMedia('(max-width:899px)').matches;
+function tourSteps(v){
+  const nav=isMobile()?'#bottomnav':'#topnav';
+  const common=[
+    {el:nav,t:'<b>메뉴</b>예요. 홈 · 학습하기 · 모의고사 · 실기 준비'+(isMobile()?'':' · 오답노트')+' · 더 보기로 언제든 이동할 수 있어요.'},
+    {el:'#dataBtn',t:'<b>내 데이터·백업</b>이에요. 기록은 로그인 없이 이 브라우저에만 저장되니, 가끔 백업 파일로 저장해 두세요.'},
+    {el:'#guideFab',t:'이 <b>가이드</b> 버튼을 누르면 지금 보고 있는 화면의 안내를 언제든 다시 볼 수 있어요.'}];
+  if(v==='home')return [
+    {el:'#v-home .welcome .steps3',t:'처음이라면 <b>이 순서</b>대로 해 보세요. ① 공부하고 → ② 모의고사로 확인하고 → ③ 틀린 문제를 복습해요.'},
+    {el:'#v-home [data-go="study"].step3',t:'<b>① 학습하기</b> — 필기 7과목 요약·개념 카드와 구술 모범 답안으로 공부해요. 여기서 시작하세요.'},
+    {el:'#v-home [data-go="exam"].step3',t:'<b>② 실전 모의고사</b> — 필기는 과목별 또는 실전처럼 100문항, 구술은 말로 답하고 채점해요.'},
+    {el:'#v-home [data-go="notes"].step3',t:'<b>③ 오답노트</b> — 틀린 문제가 자동으로 모여요. 다시 맞히면 목록에서 빠져요.'},
+    {el:'#ddayBox .dd-chips',t:'<b>D-Day</b> — 필기 접수·필기시험·실기·구술 중 하나를 누르면 남은 날이 바로 바뀌어요. 원하는 날짜는 직접 설정에서 고를 수 있어요.'},
+    {el:'#v-home .rm',t:'<b>내 합격 과정</b> — 필기 → 실기 → 구술 → 연수 → 자격증 중 지금 단계를 보여 줘요. 모의고사에서 합격 기준을 넘으면 자동으로 체크돼요.'}
+  ].concat(common);
+  const cur0=document.querySelector('#v-'+v);const steps=[];
+  if(cur0&&cur0.querySelector('.crumbs'))steps.push({el:'#v-'+v+' .crumbs',t:'지금 <b>위치</b>예요. ← 버튼이나 브라우저·마우스의 <b>뒤로가기</b>로 이전 단계로 돌아갈 수 있어요.'});
+  if(cur0&&cur0.querySelector('.choices'))steps.push({el:'#v-'+v+' .choices',t:'한 화면에 <b>한 가지만</b> 고르면 돼요. 카드를 누르면 다음 단계로 넘어가요.'});
+  if(cur0&&cur0.querySelector('.startcard .btn.lg'))steps.push({el:'#v-'+v+' .startcard .btn.lg',t:'준비되면 <b>시작하기</b>를 누르세요. 문항 수·시간을 바꾸고 싶으면 아래 <b>옵션 바꾸기</b>를 열어요.'});
+  if(cur0&&cur0.querySelector('.flash'))steps.push({el:'#v-'+v+' .flash',t:'<b>개념 카드</b>예요. 카드를 누르면 정답과 해설이 보이고, 아래 버튼으로 넘겨요.'});
+  if(v==='swim')steps.push({el:'#v-swim .pace-in',t:'영법별 25m 예상 기록을 넣으면 <b>IM 100m 합격 가능성</b>을 바로 계산해요.'},{el:'#logCard',t:'<b>훈련 일지</b>에 매일 거리와 기록을 남기면 그래프로 변화를 볼 수 있어요.'});
+  if(v==='notes'&&cur0.querySelector('#nStart'))steps.push({el:'#nStart',t:'모인 오답을 <b>한 번에 다시 풀</b> 수 있어요.'});
+  if(v==='more')steps.push({el:'#v-more .menu',t:'합격 과정, 시험 일정, 공지사항, 의견 게시판 같은 <b>나머지 메뉴</b>가 여기 있어요.'});
+  return steps.concat(common);
+}
+let TOUR=null;
+function visibleEl(sel){const e=document.querySelector(sel);if(!e)return null;const r=e.getBoundingClientRect();return r.width>0&&r.height>0?e:null}
+function startTour(){
+  hideGuideHint();store.set('tourSeen',true);$('#guideFab').classList.remove('new');
+  const steps=tourSteps(cur).filter(s=>visibleEl(s.el));if(!steps.length)return;
+  TOUR={steps,i:0,label:(TITLES[cur]||'홈')+' · 화면 안내'};document.body.classList.add('touring');
+  $('#tourBlock').style.display='block';$('#tourHole').style.display='block';$('#tourPop').style.display='block';
+  drawTour();
+}
+function endTour(){if(!TOUR)return;TOUR=null;document.body.classList.remove('touring');['#tourBlock','#tourHole','#tourPop'].forEach(s=>$(s).style.display='none');$('#guideFab').focus()}
+function drawTour(scroll){
+  if(!TOUR)return;const s=TOUR.steps[TOUR.i],el=document.querySelector(s.el);if(!el){endTour();return}
+  if(scroll!==false){const r0=el.getBoundingClientRect();const top=isMobile()?70:76,bottom=innerHeight-(isMobile()?90:20);if(r0.top<top||r0.bottom>bottom)scrollBy({top:r0.top-top-Math.max(0,(bottom-top-r0.height)/3),behavior:'instant'})}
+  const r=el.getBoundingClientRect(),pad=6;
+  const hole=$('#tourHole');hole.style.top=(r.top-pad)+'px';hole.style.left=(r.left-pad)+'px';hole.style.width=(r.width+pad*2)+'px';hole.style.height=(r.height+pad*2)+'px';
+  const n=TOUR.steps.length,last=TOUR.i===n-1,pop=$('#tourPop');
+  pop.innerHTML='<div class="tp-top"><span>'+esc(TOUR.label)+'</span><span>'+(TOUR.i+1)+' / '+n+'</span></div>'+
+   '<div class="tp-dots" aria-hidden="true">'+TOUR.steps.map((x,k)=>'<i class="'+(k===TOUR.i?'on':'')+'"></i>').join('')+'</div>'+
+   '<p class="tp-text" id="tourText">'+s.t+'</p>'+
+   '<div class="tp-btns"><button class="btn ghost sm" id="tpEnd">종료</button><span class="sp"></span>'+(TOUR.i?'<button class="btn ghost sm" id="tpPrev">이전</button>':'')+'<button class="btn sm" id="tpNext">'+(last?'완료':'다음')+'</button></div>';
+  const pw=pop.offsetWidth,ph=pop.offsetHeight,gap=14;
+  let top=r.bottom+pad+gap;if(top+ph>innerHeight-12)top=r.top-pad-gap-ph;if(top<12)top=Math.max(12,Math.min(innerHeight-ph-12,r.top+pad));
+  let left=r.left+r.width/2-pw/2;left=Math.max(12,Math.min(innerWidth-pw-12,left));
+  pop.style.top=top+'px';pop.style.left=left+'px';
+  $('#tpEnd').onclick=endTour;$('#tpNext').onclick=()=>{if(last)endTour();else{TOUR.i++;drawTour()}};if($('#tpPrev'))$('#tpPrev').onclick=()=>{TOUR.i--;drawTour()};
+  $('#tpNext').focus();
+}
+$('#tourBlock').onclick=()=>{}; // 안내 중에는 뒤 화면을 누르지 않도록 막기만 함
+addEventListener('resize',()=>{if(TOUR)drawTour(false)});
+addEventListener('scroll',()=>{if(TOUR)drawTour(false)},{passive:true});
+document.addEventListener('keydown',e=>{if(!TOUR)return;if(e.key==='Escape'){e.preventDefault();endTour()}else if(e.key==='ArrowRight'){e.preventDefault();$('#tpNext').click()}else if(e.key==='ArrowLeft'&&$('#tpPrev')){e.preventDefault();$('#tpPrev').click()}},true);
+$('#guideFab').onclick=startTour;
+function hideGuideHint(){$('#guideHint').classList.remove('on')}
+window.__afterShow=v=>{endTour();$('#guideFab').classList.toggle('hidden',v==='written'||v==='oral');hideGuideHint()};
+if(!store.get('tourSeen',false)){$('#guideFab').classList.add('new');setTimeout(()=>{if(!TOUR&&!$('#guideFab').classList.contains('hidden')&&!$('#nudge').classList.contains('on'))$('#guideHint').classList.add('on')},900);setTimeout(hideGuideHint,9000)}
 
 /* ---------- 시작 ---------- */
 window.addEventListener("beforeunload",e=>{if(EX&&!EX.done){e.preventDefault();e.returnValue=""}});
