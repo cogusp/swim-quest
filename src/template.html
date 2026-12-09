@@ -67,6 +67,7 @@ h2{font-size:24px;margin:4px 0 4px} h3{font-size:17px;margin:20px 0 8px}
 @media(min-width:900px){.spacer{display:none}}
 .examflag{display:none;align-items:center;gap:6px;background:var(--warn-soft);color:var(--warn);border:0;border-radius:99px;padding:5px 12px;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}
 .examflag.on{display:inline-flex}
+@media(max-width:360px){.stepper .sb{width:38px;height:40px}.stepper .sc{gap:6px}}
 @media(max-width:520px){.topbar .wrap{gap:8px}.examflag{font-size:12px;padding:5px 10px}.topbar .wrap:has(.examflag.on) .logo span:last-child{display:none}}
 
 /* bottom nav (mobile) */
@@ -479,14 +480,14 @@ details.memo textarea{margin-top:6px}
 .vb-time{font-size:40px;font-weight:900;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink)}
 .vb-title{font-size:19px;font-weight:900;margin:2px 0 4px}
 .vb-msg{font-size:14.5px;color:var(--ink2)}
-.pace-in2{display:grid;gap:10px;margin-top:14px}
-@media(min-width:720px){.pace-in2{grid-template-columns:1fr 1fr}}
-.stepper{border-radius:14px;padding:10px 12px;background:var(--surface2);border-left:5px solid var(--c)}
+.pace-in2{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:14px}
+@media(min-width:720px){.pace-in2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stepper{min-width:0;border-radius:14px;padding:10px 12px;background:var(--surface2);border-left:5px solid var(--c)}
 .stepper .sl{display:block;font-size:13.5px;font-weight:800;color:var(--ink2);margin-bottom:6px}
 .stepper .sc{display:flex;align-items:center;gap:8px}
 .stepper .sb{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:20px;font-weight:800;cursor:pointer;flex:0 0 auto}
 .stepper .sb:hover{border-color:var(--brand);color:var(--brand)}
-.stepper input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:24px;font-weight:900;text-align:center;color:var(--ink);font-variant-numeric:tabular-nums}
+.stepper input{flex:1;min-width:0;width:100%;border:0;background:transparent;font:inherit;font-size:24px;font-weight:900;text-align:center;color:var(--ink);font-variant-numeric:tabular-nums}
 .stepper input:focus{outline:2px solid var(--brand);border-radius:8px}
 .stepper .su{font-size:14px;color:var(--muted);font-weight:700}
 table.target td,table.target th{text-align:center}table.target td:first-child,table.target th:first-child{text-align:left}
@@ -578,8 +579,7 @@ table.target tr.slowest{background:var(--bad-soft)}
 (function(){
 "use strict";
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))
-  .replace(/·(?=\S)/g,"·​"); // "50·100·200m"처럼 띄어쓰기 없는 나열은 가운뎃점 뒤에서만 줄바꿈 허용(보이지 않는 줄바꿈 기회)
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const fmt=s=>{s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
 const pct=(a,b)=>b?Math.round(a/b*1000)/10:0;
@@ -1532,14 +1532,14 @@ window.__afterShow=v=>{endTour();$('#guideFab').classList.toggle('hidden',v==='w
 if(!store.get('tourSeen',false)){$('#guideFab').classList.add('new');setTimeout(()=>{if(!TOUR&&!$('#guideFab').classList.contains('hidden')&&!$('#nudge').classList.contains('on'))$('#guideHint').classList.add('on')},900);setTimeout(hideGuideHint,9000)}
 
 /* ---------- 줄바꿈 보정 ----------
-   "손잡이)을", "능력(쾌고감수능력)", "속도↑"처럼 괄호·따옴표·＋·＝·화살표·짝 대시(–)가 단어에 붙어 있으면 그 사이에서 줄이 끊기지 않도록
-   보이지 않는 연결 문자(U+2060 WORD JOINER)를 넣는다. 화면에 새로 그려지는 모든 글에 자동 적용된다. */
+   "손잡이)을", "60~80%로", "속도↑", "고구려–동맹"처럼 닫는 괄호·따옴표·%·＋·＝·화살표·짝 대시(–)가 단어에 붙어 있으면 그 사이에서 줄이 끊기지 않도록 (여는 괄호 앞은 끊어도 자연스러워 그대로 둔다)
+   보이지 않는 연결 문자(U+2060 WORD JOINER)를 넣는다. "50·100·200m"처럼 띄어쓰기 없는 가운뎃점 나열은 점 뒤에만 줄바꿈 기회(U+200B)를 준다. 화면에 새로 그려지는 모든 글에 자동 적용된다. */
 const WJ="\u2060";
 function fixBreaks(root){
   if(!root)return;
   const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode&&n.parentNode.nodeName)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
-  let n;while((n=w.nextNode())){const t=n.nodeValue;if(!/[()「」『』“”‘’+=↑↓–]/.test(t))continue;
-    const v=t.replace(/([^\s\u2060])(?=[(「『“‘+=↑↓–])/g,"$1"+WJ).replace(/([)」』”’+=–])(?=[가-힣A-Za-z0-9])/g,"$1"+WJ);
+  let n;while((n=w.nextNode())){const t=n.nodeValue;if(!/[()」』”’+=↑↓–%·]|\p{Extended_Pictographic}/u.test(t))continue;
+    const v=t.replace(/([^\s\u2060])(?=[+=↑↓–%])/g,"$1"+WJ).replace(/([)」』”’+=–%])(?=[가-힣A-Za-z0-9])/g,"$1"+WJ).replace(/([A-Za-z0-9])(?=[(])/g,"$1\u200B").replace(/(\p{Extended_Pictographic}\uFE0F?)(?=[가-힣A-Za-z0-9])/gu,"$1"+WJ).replace(/·(?=[^\s\u200B])/g,"·\u200B");
     if(v!==t)n.nodeValue=v}
 }
 new MutationObserver(ms=>{for(const m of ms)for(const nd of m.addedNodes){if(nd.nodeType===1)fixBreaks(nd);else if(nd.nodeType===3)fixBreaks(nd.parentNode)}}).observe(document.body,{childList:true,subtree:true});
