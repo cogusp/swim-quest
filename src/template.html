@@ -42,6 +42,13 @@ a{color:var(--brand)}
 .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
 .muted{color:var(--muted)} .small{font-size:13.5px} .hidden{display:none!important}
 h1,h2,h3{letter-spacing:-.025em;line-height:1.3}
+/* 한글 줄바꿈: 글자 중간이 아니라 띄어쓰기(어절) 단위로 끊고, 띄어쓰기 없는 긴 주소·영문만 필요할 때 끊는다 */
+body{word-break:keep-all;overflow-wrap:break-word}
+.tag,.pill,.chip,.stat b,.kbd,th{white-space:nowrap}
+td.nw{white-space:nowrap}
+h1,h2,h3,h4,.step-title,.qtext,.oralq,.verdict,.vb-title,.choice b,.step3 b,.lesson b,.tour-pop .tp-text,.bubble .oralq{text-wrap:balance}
+p,li,.lead,.choice .ct>span,.step3 .st span,.small{text-wrap:pretty}
+input,textarea,select{word-break:normal}
 h2{font-size:24px;margin:4px 0 4px} h3{font-size:17px;margin:20px 0 8px}
 .lead{color:var(--ink2);margin:0 0 18px}
 
@@ -147,8 +154,8 @@ main.wrap{padding-bottom:88px} /* 오른쪽 아래 가이드 버튼이 마지막
 .ring>span{width:94px;height:94px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-weight:900;font-size:26px;font-variant-numeric:tabular-nums}
 .ring.sm{width:64px;height:64px}.ring.sm>span{width:48px;height:48px;font-size:15px}
 .hero .ring>span{background:transparent;color:#fff}
-.subjbar{display:grid;grid-template-columns:92px 1fr 44px;gap:10px;align-items:center;font-size:14px;margin:8px 0}
-.subjbar b{font-variant-numeric:tabular-nums;text-align:right}
+.subjbar{display:grid;grid-template-columns:92px 1fr auto;gap:10px;align-items:center;font-size:14px;margin:8px 0}
+.subjbar b{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;min-width:3.2em}
 
 /* study */
 .subjcard{cursor:pointer;display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%}
@@ -439,8 +446,9 @@ details.memo textarea{margin-top:6px}
 .sh-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .sh-leg{flex:1 1 90px;border-radius:14px;padding:10px 12px;background:color-mix(in srgb,var(--c) 14%,var(--surface));border:1.5px solid color-mix(in srgb,var(--c) 45%,transparent);display:flex;align-items:center;gap:8px}
 .sh-leg span{width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:900;font-size:12.5px}
-.sh-leg b{font-size:15.5px}
+.sh-leg b{font-size:15.5px;white-space:nowrap}
 .sh-leg em{font-style:normal;font-size:12px;color:var(--muted);margin-left:auto}
+@media(max-width:400px){.sh-leg em{display:none}.sh-leg{padding:10px}}
 .sh-arrow{color:var(--muted);font-size:18px}
 @media(max-width:560px){.sh-arrow{display:none}.sh-leg{flex:1 1 calc(50% - 6px)}}
 .sh-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -570,7 +578,8 @@ table.target tr.slowest{background:var(--bad-soft)}
 (function(){
 "use strict";
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))
+  .replace(/·(?=\S)/g,"·​"); // "50·100·200m"처럼 띄어쓰기 없는 나열은 가운뎃점 뒤에서만 줄바꿈 허용(보이지 않는 줄바꿈 기회)
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const fmt=s=>{s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
 const pct=(a,b)=>b?Math.round(a/b*1000)/10:0;
@@ -727,7 +736,7 @@ RENDER.home=()=>{
     </div>
     <div class="card span4">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b>최근 기록</b>${best?'<span class="tag brand">모의고사 최고 '+best+'점</span>':""}</div>
-      ${hist.length?'<div class="tblwrap"><table><thead><tr><th>날짜</th><th>구분</th><th>내용</th><th>점수</th><th>판정</th></tr></thead><tbody>'+hist.slice(0,6).map(h=>'<tr><td>'+new Date(h.t).toLocaleDateString("ko-KR",{month:"numeric",day:"numeric"})+'</td><td>'+esc(h.kind)+'</td><td>'+esc(h.title)+'</td><td><b>'+(Number(h.score)||0)+'</b></td><td>'+(h.pass==null?"-":h.pass?'<span class="tag ok">합격</span>':'<span class="tag bad">불합격</span>')+'</td></tr>').join("")+'</tbody></table></div>':'<div class="empty"><div class="e">🌊</div>아직 기록이 없어요. 위의 ① 학습하기부터 시작해 보세요!</div>'}
+      ${hist.length?'<div class="tblwrap"><table><thead><tr><th>날짜</th><th>구분</th><th>내용</th><th>점수</th><th>판정</th></tr></thead><tbody>'+hist.slice(0,6).map(h=>'<tr><td class="nw">'+new Date(h.t).toLocaleDateString("ko-KR",{month:"numeric",day:"numeric"})+'</td><td>'+esc(h.kind)+'</td><td>'+esc(h.title)+'</td><td><b>'+(Number(h.score)||0)+'</b></td><td>'+(h.pass==null?"-":h.pass?'<span class="tag ok">합격</span>':'<span class="tag bad">불합격</span>')+'</td></tr>').join("")+'</tbody></table></div>':'<div class="empty"><div class="e">🌊</div>아직 기록이 없어요. 위의 ① 학습하기부터 시작해 보세요!</div>'}
     </div>
   </div>
   <footer><p style="margin:0 0 8px">이 사이트는 개인이 만든 <b>비공식 학습 자료</b>로, 국민체육진흥공단·대한체육회와 관계가 없습니다. 내용이 정확하지 않거나 바뀌었을 수 있으니 시험 일정·기준은 반드시 <a href="https://sqms.kspo.or.kr" target="_blank" rel="noopener">공식 공고</a>로 확인하세요. 필기 문항은 기출 원문이 아니라 출제 개념을 바탕으로 새로 작성한 연습 문제입니다.</p><button class="updated" data-go="notice" style="border:0;cursor:pointer">🔄 v${esc(BUILD.version)} · 최종 업데이트 ${fmtDate(BUILD.updated)}</button> 기록은 이 브라우저에만 저장되며 서버로 전송되지 않습니다. <button class="btn sm ghost" id="resetAll" style="margin-left:6px">내 기록 초기화</button></footer>`;
@@ -1217,7 +1226,7 @@ function drawLog(){
     <label class="numin" style="grid-column:1/-1"><span>메모 (드릴, 턴 연습, 컨디션 등)</span><input type="text" name="memo" maxlength="200" placeholder="예: 배영→평영 오픈 턴 10회, 평영 풀아웃 돌핀킥 1회 확인" style="font-size:16px;font-weight:500"></label>
     <div class="btns" style="grid-column:1/-1"><button class="btn" type="submit">＋ 기록 추가</button><button class="btn ghost" type="button" data-open-data>💾 백업 관리</button></div>
   </form>
-  ${log.length?`<h3>지난 기록</h3><div class="tblwrap"><table><thead><tr><th>날짜</th><th>거리</th><th>IM 100m</th><th>출처</th><th>메모</th><th></th></tr></thead><tbody>${log.slice(0,30).map((x,i)=>`<tr><td>${x.d.slice(5)}</td><td>${x.m?(+x.m).toLocaleString()+"m":"-"}</td><td>${x.im!=null?`<b class="${x.im<=lim-3?"pass":x.im<=lim?"":"fail"}">${fmtT(x.im)}</b>`:"-"}</td><td class="small">${esc(x.src||"")}</td><td class="small">${esc(x.memo||"")}</td><td><button class="btn sm ghost" data-ldel="${esc(x.id)}" aria-label="삭제">✕</button></td></tr>`).join("")}</tbody></table></div>`:""}`;
+  ${log.length?`<h3>지난 기록</h3><div class="tblwrap"><table><thead><tr><th>날짜</th><th>거리</th><th>IM 100m</th><th>출처</th><th>메모</th><th></th></tr></thead><tbody>${log.slice(0,30).map((x,i)=>`<tr><td class="nw">${x.d.slice(5)}</td><td>${x.m?(+x.m).toLocaleString()+"m":"-"}</td><td>${x.im!=null?`<b class="${x.im<=lim-3?"pass":x.im<=lim?"":"fail"}">${fmtT(x.im)}</b>`:"-"}</td><td class="small">${esc(x.src||"")}</td><td class="small">${esc(x.memo||"")}</td><td><button class="btn sm ghost" data-ldel="${esc(x.id)}" aria-label="삭제">✕</button></td></tr>`).join("")}</tbody></table></div>`:""}`;
   $("#logForm").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const im=parseTime(f.get("im"));if(f.get("im")&&im==null){toast("IM 기록은 1:28.5 또는 88.5 형식으로 입력하세요");return}
     if(!f.get("m")&&im==null&&!f.get("memo")){toast("거리, 기록, 메모 중 하나는 입력하세요");return}
     const L=store.get("swimlog",[]);L.push({id:Date.now().toString(36),d:f.get("d"),m:+f.get("m")||0,im,src:f.get("src"),memo:String(f.get("memo")||"").slice(0,200)});store.set("swimlog",L);touch();drawLog();toast(im!=null&&im<=lim?"기록 저장! 제한 시간 안이에요 💪":"기록을 저장했습니다");maybeNudge()};
@@ -1254,7 +1263,7 @@ const STAGES=[
  {id:"s0",ic:"🎒",lv:"0단계",nm:"원서 준비",mission:"응시 자격을 확인하고 시행계획 공고가 나오면 필기 원서를 접수합니다.",
   clear:["만 18세 이상이면 전공 제한 없이 응시 가능","같은 등급은 1년에 1종목만 취득(하계·동계 중복 불가), 접수 후 종목 변경 불가","2026년부터 실기·구술은 같은 종목에 1인 1자격등급만 응시"],
   stats:[["응시 자격","만 18세 이상"],["공고 시기","매년 1~3월"],["사이트","sqms.kspo.or.kr"]],go:["schedule","📅 시험 일정 보기"],
-  traps:[["접수 기간이 매우 짧다","2026년 2급 필기 원서접수는 4월 2일 하루(10:00~18:00)뿐이었습니다.",["공단 연간일정"]],["1년에 한 번뿐인 시험","떨어지면 다음 해를 기다려야 하므로 일정을 여유 있게 세우세요.",["뉴두잉스윔 후기"]],["졸업예정자 서류","졸업예정자는 다음 해 2월 말까지 졸업증명서를 내야 하며, 내지 않으면 합격이 취소됩니다.",["공단 자격 안내"]]]},
+  traps:[["접수 기간이 매우 짧다","2026년 2급 필기 원서접수는 4월 2일 10:00~18:00, 단 하루뿐이었습니다.",["공단 연간일정"]],["1년에 한 번뿐인 시험","떨어지면 다음 해를 기다려야 하므로 일정을 여유 있게 세우세요.",["뉴두잉스윔 후기"]],["졸업예정자 서류","졸업예정자는 다음 해 2월 말까지 졸업증명서를 내야 하며, 내지 않으면 합격이 취소됩니다.",["공단 자격 안내"]]]},
  {id:"s1",ic:"📝",lv:"1단계",nm:"필기시험",mission:"7과목 중 5과목을 골라 시험을 봅니다. 수영과 관계없는 공통 이론 시험입니다.",
   clear:["과목마다 만점의 40% 이상","전체 총점의 60% 이상","합격하면 다음 해 필기 1회 면제"],
   stats:[["과목","7개 중 5개"],["문항·시간","100문항 · 100분"],["수수료","25,000원"],["합격률","약 37% (2024, 블로그)"]],study:"study/written",go:["exam/written","📝 필기 모의고사"],
@@ -1521,6 +1530,20 @@ $('#guideFab').onclick=startTour;
 function hideGuideHint(){$('#guideHint').classList.remove('on')}
 window.__afterShow=v=>{endTour();$('#guideFab').classList.toggle('hidden',v==='written'||v==='oral');hideGuideHint()};
 if(!store.get('tourSeen',false)){$('#guideFab').classList.add('new');setTimeout(()=>{if(!TOUR&&!$('#guideFab').classList.contains('hidden')&&!$('#nudge').classList.contains('on'))$('#guideHint').classList.add('on')},900);setTimeout(hideGuideHint,9000)}
+
+/* ---------- 줄바꿈 보정 ----------
+   "손잡이)을", "능력(쾌고감수능력)", "속도↑"처럼 괄호·따옴표·＋·＝·화살표·짝 대시(–)가 단어에 붙어 있으면 그 사이에서 줄이 끊기지 않도록
+   보이지 않는 연결 문자(U+2060 WORD JOINER)를 넣는다. 화면에 새로 그려지는 모든 글에 자동 적용된다. */
+const WJ="\u2060";
+function fixBreaks(root){
+  if(!root)return;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode&&n.parentNode.nodeName)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  let n;while((n=w.nextNode())){const t=n.nodeValue;if(!/[()「」『』“”‘’+=↑↓–]/.test(t))continue;
+    const v=t.replace(/([^\s\u2060])(?=[(「『“‘+=↑↓–])/g,"$1"+WJ).replace(/([)」』”’+=–])(?=[가-힣A-Za-z0-9])/g,"$1"+WJ);
+    if(v!==t)n.nodeValue=v}
+}
+new MutationObserver(ms=>{for(const m of ms)for(const nd of m.addedNodes){if(nd.nodeType===1)fixBreaks(nd);else if(nd.nodeType===3)fixBreaks(nd.parentNode)}}).observe(document.body,{childList:true,subtree:true});
+fixBreaks(document.body);
 
 /* ---------- 시작 ---------- */
 window.addEventListener("beforeunload",e=>{if(EX&&!EX.done){e.preventDefault();e.returnValue=""}});
